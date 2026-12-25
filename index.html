@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shahinexora | Nexorashahi</title>
-    <meta name="description" content="Shahinexora (Nexorashahi) - فروشگاه آنلاین کالای دیجیتال، پوشاک، خدمات طراحی سایت، صادرات و واردات با پرداخت ریالی.">
-    <meta name="keywords" content="Shahinexora, Nexorashahi, فروشگاه آنلاین, گوشی هوشمند, طراحی سایت, صادرات, واردات">
+    <title>NexoraT | فروشگاه آنلاین کالای دیجیتال، پوشاک و خدمات طراحی سایت</title>
+    <meta name="description" content="NexoraT - فروشگاه آنلاین کالای دیجیتال، پوشاک، خدمات طراحی سایت، صادرات و واردات با پرداخت ریالی.">
+    <meta name="keywords" content="NexoraT, فروشگاه آنلاین, گوشی هوشمند, طراحی سایت, صادرات, واردات">
     <meta name="theme-color" content="#d4af37">
     <style>
         :root {
@@ -73,6 +73,9 @@
             cursor: pointer; border-bottom: 1px dotted rgba(255,255,255,0.1);
         }
         .sub-item:hover { color: var(--gold); opacity: 1; padding-right: 10px; }
+        .soon-tag {
+            color: #f39c12; font-size: 11px; margin-right: 5px; font-weight: bold;
+        }
 
         /* پنل پشتیبانی */
         .support-panel {
@@ -152,19 +155,11 @@
         .cal-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
         .calendar-popup {
-            display: none;
-            position: fixed;
-            top: 130px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--menu-bg);
-            border: 2px solid var(--gold);
-            border-radius: 16px;
-            padding: 16px 20px;
-            z-index: 1200;
-            text-align: center;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.9);
-            min-width: 260px;
+            display: none; position: fixed; top: 130px; left: 50%;
+            transform: translateX(-50%); background: var(--menu-bg);
+            border: 2px solid var(--gold); border-radius: 16px; padding: 16px 20px;
+            z-index: 1200; text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.9); min-width: 260px;
             animation: popFade 0.25s ease;
         }
         .calendar-popup.open { display: block; }
@@ -174,8 +169,7 @@
         }
         .calendar-row {
             font-size: 14px; margin: 8px 0; display: flex;
-            justify-content: space-between; gap: 10px;
-            direction: ltr;
+            justify-content: space-between; gap: 10px; direction: ltr;
         }
         .calendar-row strong { color: var(--gold); }
         @keyframes popFade {
@@ -183,7 +177,7 @@
             to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
-        /* بنر با چراغ سفید چرخان */
+        /* بنر با چراغ سفید چرخان + ریسپانسیو */
         .banner {
             margin: 16px 12px;
             position: relative;
@@ -216,10 +210,18 @@
             height: 170px;
             background: #000;
         }
-        .banner-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .banner-inner img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
         @keyframes rotateLight {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
+        }
+        @media (min-width: 768px) {
+            .banner-inner { height: 260px; }
+        }
+        @media (min-width: 1200px) {
+            .banner-inner { height: 320px; }
         }
 
         /* بخش محصولات */
@@ -280,7 +282,10 @@
         .product-badge.new { background: #2ecc71; color: #000; }
         .product-emoji { font-size: 42px; margin-bottom: 8px; }
         .product-name { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
-        .product-price { color: var(--gold); font-size: 14px; font-weight: 900; margin-bottom: 10px; display: inline-block; }
+        .product-price {
+            color: var(--gold); font-size: 14px; font-weight: 900; margin-bottom: 10px;
+            display: inline-block; white-space: nowrap;
+        }
         .btn {
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
             color: #000; border: none; padding: 9px 14px; border-radius: 10px;
@@ -493,7 +498,7 @@
         <button class="icon-btn" onclick="toggleMenu('mobileMenu')" title="منو">
             <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
         </button>
-        <div class="header-title">Shahinexora</div>
+        <div class="header-title">NexoraT</div>
         <div style="display:flex; gap:6px;">
             <button class="icon-btn" onclick="toggleTheme()" title="تم">
                 <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.1-1-.2-1.5A7 7 0 0 1 12 3z"/></svg>
@@ -537,8 +542,8 @@
 
         <div class="main-menu-title" onclick="toggleSub('subExport')" id="mi-export">🚢 خدمات صادرات و واردات ▾</div>
         <div class="sub-menu" id="subExport">
-            <div class="sub-item" id="mi-export-sub">صادرات</div>
-            <div class="sub-item" id="mi-import-sub">واردات</div>
+            <div class="sub-item" id="mi-export-sub" onclick="showSoon()">صادرات <span class="soon-tag">(به زودی)</span></div>
+            <div class="sub-item" id="mi-import-sub" onclick="showSoon()">واردات <span class="soon-tag">(به زودی)</span></div>
         </div>
 
         <div class="main-menu-title" onclick="toggleSub('subImported')" id="mi-imported">📦 کالای وارداتی ▾</div>
@@ -574,7 +579,7 @@
         </a>
     </div>
 
-    <!-- نوار بالا: زبان + تاریخ شمسی + آیکون تقویم -->
+    <!-- نوار بالا: زبان + تاریخ + آیکون تقویم -->
     <div class="top-bar">
         <div class="lang-switch">
             <button class="lang-globe" onclick="toggleLangMenu()" id="langGlobeBtn">
@@ -604,10 +609,10 @@
         <div class="calendar-row"><strong id="cal-miladi-label">میلادی:</strong> <span id="cal-miladi">-</span></div>
     </div>
 
-    <!-- بنر با چراغ سفید چرخان -->
+    <!-- بنر جدید با چراغ سفید چرخان -->
     <div class="banner">
         <div class="banner-inner">
-            <img src="https://i.ibb.co/bjsL8mxR/MG-20261225-013038-1.jpg" alt="بنر فروشگاه Shahinexora">
+            <img src="https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png" alt="بنر فروشگاه NexoraT">
         </div>
     </div>
 
@@ -697,15 +702,15 @@
     <footer class="site-footer">
         <div class="footer-logo-box">
             <div class="logo-rect">
-                <img src="https://i.ibb.co/bjsL8mxR/MG-20261225-013038-1.jpg" alt="NEXORASHAHI Logo">
+                <img src="https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png" alt="لوگوی NexoraT">
             </div>
-            <div class="footer-brand-name">NEXORASHAHI</div>
+            <div class="footer-brand-name">NEXORAT</div>
             <div class="footer-brand-sub">SHOP • ADS • BUSINESS</div>
         </div>
 
         <div class="footer-grid">
             <div class="footer-col">
-                <h4 id="ft-about-title">درباره Shahinexora</h4>
+                <h4 id="ft-about-title">درباره NexoraT</h4>
                 <p id="ft-about-text">فروشگاه آنلاین کالای دیجیتال، پوشاک و خدمات طراحی سایت، صادرات و واردات با پشتیبانی چندزبانه و پرداخت ریالی.</p>
             </div>
             <div class="footer-col">
@@ -736,7 +741,7 @@
                 </div>
             </div>
         </div>
-        <div class="footer-bottom" id="ft-bottom">© 2026 Shahinexora - تمامی حقوق محفوظ است.</div>
+        <div class="footer-bottom" id="ft-bottom">© 2026 NexoraT - تمامی حقوق محفوظ است.</div>
     </footer>
 
     <script>
@@ -795,6 +800,11 @@
             setTimeout(() => div.remove(), 3000);
         }
 
+        function showSoon() {
+            const msg = { fa: '🚧 این بخش به زودی فعال می‌شود!', en: '🚧 This section coming soon!', tr: '🚧 Bu bölüm yakında!', az: '🚧 Bu bölmə tezliklə!' };
+            showToast(msg[currentLang], 'error');
+        }
+
         function formatPrice(priceIRT) {
             const c = currencyRates[currentLang];
             const val = priceIRT * c.rate;
@@ -848,17 +858,25 @@
             const grid = document.getElementById('servicesGrid');
             if (!grid) return;
             grid.innerHTML = '';
+            // پیام‌های آماده ادمین در واتساپ
+            const adminMessages = {
+                fa: ['سلام، برای طراحی سایت فروشگاهی سوال دارم.', 'سلام، برای طراحی سایت شرکتی سوال دارم.', 'سلام، برای طراحی لوگو و برندینگ سوال دارم.'],
+                en: ['Hello, I have a question about E-Commerce Website design.', 'Hello, I have a question about Corporate Website design.', 'Hello, I have a question about Logo & Branding design.'],
+                tr: ['Merhaba, E-Ticaret Sitesi tasarımı hakkında sorum var.', 'Merhaba, Kurumsal Site tasarımı hakkında sorum var.', 'Merhaba, Logo & Marka tasarımı hakkında sorum var.'],
+                az: ['Salam, Onlayn Mağaza dizaynı ilə bağlı sualım var.', 'Salam, Korporativ Sayt dizaynı ilə bağlı sualım var.', 'Salam, Loqo və Brendinq dizaynı ilə bağlı sualım var.']
+            };
             const orderTxt = { fa: 'سفارش در واتساپ', en: 'Order via WhatsApp', tr: 'WhatsApp ile Sipariş', az: 'WhatsApp ilə Sifariş' };
             const fromTxt = { fa: 'از', en: 'From', tr: 'Başlangıç', az: 'Başlanğıc' };
-            servicesData.forEach(s => {
+            servicesData.forEach((s, idx) => {
                 const featuresMap = { fa: s.fFa, en: s.fEn, tr: s.fTr, az: s.fAz };
+                const msg = encodeURIComponent(adminMessages[currentLang][idx] || adminMessages.fa[idx]);
                 const card = document.createElement('div');
                 card.className = 'service-card';
                 card.innerHTML = `
                     <div class="service-title">${s[currentLang]}</div>
                     <div class="service-price">${fromTxt[currentLang]} ${formatPrice(s.priceIRT)}</div>
                     <div class="service-features">${featuresMap[currentLang]}</div>
-                    <a class="btn" href="https://wa.me/shahitural0714?text=${encodeURIComponent(s[currentLang])}" target="_blank">${orderTxt[currentLang]}</a>
+                    <a class="btn" href="https://wa.me/shahitural0714?text=${msg}" target="_blank">${orderTxt[currentLang]}</a>
                 `;
                 grid.appendChild(card);
             });
@@ -884,7 +902,7 @@
         function shareProduct(productId) {
             const p = productsData.find(x => x.id === productId);
             if (!p) return;
-            const text = encodeURIComponent(`${p[currentLang]} - ${formatPrice(p.priceIRT)} | Shahinexora`);
+            const text = encodeURIComponent(`${p[currentLang]} - ${formatPrice(p.priceIRT)} | NexoraT`);
             window.open(`https://wa.me/?text=${text}`, '_blank');
             const msg = { fa: 'لینک اشتراک‌گذاری در واتساپ باز شد', en: 'WhatsApp share link opened', tr: 'WhatsApp paylaşım bağlantısı açıldı', az: 'WhatsApp paylaşma linki açıldı' };
             showToast(msg[currentLang], 'success');
@@ -1016,7 +1034,7 @@
             }
             if (cart.length === 0) return;
 
-            const trackingCode = 'SHX-' + Math.floor(100000 + Math.random() * 900000);
+            const trackingCode = 'NX-' + Math.floor(100000 + Math.random() * 900000);
             const orders = JSON.parse(localStorage.getItem('shahinexora_orders') || '[]');
             const totalIRT = cart.reduce((s, i) => {
                 const p = productsData.find(x => x.id === i.id);
@@ -1123,11 +1141,11 @@
                 optPay1: "💳 پرداخت اینترنتی ریالی (شاپرک)", optPay2: "🏦 کارت به کارت بانکی ایران", optPay3: "🌍 پرداخت بین‌المللی (ارزی)",
                 lblAddress: "آدرس / توضیحات", btnSubmitOrder: "تایید و ثبت سفارش",
                 lblLogin: "شماره تماس خود را وارد کنید:",
-                ftAboutTitle: "درباره Shahinexora",
+                ftAboutTitle: "درباره NexoraT",
                 ftAboutText: "فروشگاه آنلاین کالای دیجیتال، پوشاک و خدمات طراحی سایت، صادرات و واردات با پشتیبانی چندزبانه و پرداخت ریالی.",
                 ftLinksTitle: "دسترسی سریع", ftCart: "سبد خرید", ftPanel: "پنل مشتری", ftSupport: "پشتیبانی واتساپ",
                 ftContactTitle: "تماس با ما", ftEmail: "ایمیل", ftLoc: "📍 ایران - پرداخت ریالی فعال",
-                ftBottom: "© 2026 Shahinexora - تمامی حقوق محفوظ است.",
+                ftBottom: "© 2026 NexoraT - تمامی حقوق محفوظ است.",
                 calTitle: "📅 تاریخ امروز", calShamsi: "شمسی:", calMiladi: "میلادی:"
             },
             en: {
@@ -1150,11 +1168,11 @@
                 optPay1: "💳 Online Rial Payment (Shaparak)", optPay2: "🏦 Iranian Bank Card Transfer", optPay3: "🌍 International Payment",
                 lblAddress: "Address / Notes", btnSubmitOrder: "Confirm & Place Order",
                 lblLogin: "Enter your phone number:",
-                ftAboutTitle: "About Shahinexora",
+                ftAboutTitle: "About NexoraT",
                 ftAboutText: "Online store for digital goods, clothing, web design, export & import services with multilingual support and Rial payment.",
                 ftLinksTitle: "Quick Access", ftCart: "Shopping Cart", ftPanel: "Customer Panel", ftSupport: "WhatsApp Support",
                 ftContactTitle: "Contact Us", ftEmail: "Email", ftLoc: "📍 Iran - Rial Payment Active",
-                ftBottom: "© 2026 Shahinexora - All rights reserved.",
+                ftBottom: "© 2026 NexoraT - All rights reserved.",
                 calTitle: "📅 Today's Date", calShamsi: "Shamsi:", calMiladi: "Gregorian:"
             },
             tr: {
@@ -1177,11 +1195,11 @@
                 optPay1: "💳 Online Riyal Ödeme (Shaparak)", optPay2: "🏦 İran Banka Kartı Transferi", optPay3: "🌍 Uluslararası Ödeme",
                 lblAddress: "Adres / Notlar", btnSubmitOrder: "Onayla ve Sipariş Ver",
                 lblLogin: "Telefon numaranızı girin:",
-                ftAboutTitle: "Shahinexora Hakkında",
+                ftAboutTitle: "NexoraT Hakkında",
                 ftAboutText: "Dijital ürünler, giyim, web tasarım, ihracat ve ithalat hizmetleri sunan çok dilli online mağaza.",
                 ftLinksTitle: "Hızlı Erişim", ftCart: "Sepet", ftPanel: "Müşteri Paneli", ftSupport: "WhatsApp Desteği",
                 ftContactTitle: "Bize Ulaşın", ftEmail: "E-posta", ftLoc: "📍 İran - Riyal Ödeme Aktif",
-                ftBottom: "© 2026 Shahinexora - Tüm hakları saklıdır.",
+                ftBottom: "© 2026 NexoraT - Tüm hakları saklıdır.",
                 calTitle: "📅 Bugünün Tarihi", calShamsi: "Şemsi:", calMiladi: "Miladi:"
             },
             az: {
@@ -1204,11 +1222,11 @@
                 optPay1: "💳 Onlayn Rial Ödənişi (Shaparak)", optPay2: "🏦 İran Bank Kartı Köçürməsi", optPay3: "🌍 Beynəlxalq Ödəniş",
                 lblAddress: "Ünvan / Qeydlər", btnSubmitOrder: "Təsdiqlə və Sifariş Ver",
                 lblLogin: "Telefon nömrənizi daxil edin:",
-                ftAboutTitle: "Shahinexora Haqqında",
+                ftAboutTitle: "NexoraT Haqqında",
                 ftAboutText: "Rəqəmsal məhsullar, geyim, veb dizayn, ixrac və idxal xidmətləri təqdim edən çoxdilli onlayn mağaza.",
                 ftLinksTitle: "Sürətli Giriş", ftCart: "Səbət", ftPanel: "Müştəri Paneli", ftSupport: "WhatsApp Dəstəyi",
                 ftContactTitle: "Bizimlə Əlaqə", ftEmail: "E-poçt", ftLoc: "📍 İran - Rial Ödənişi Aktivdir",
-                ftBottom: "© 2026 Shahinexora - Bütün hüquqlar qorunur.",
+                ftBottom: "© 2026 NexoraT - Bütün hüquqlar qorunur.",
                 calTitle: "📅 Bugünkü Tarix", calShamsi: "Şəmsi:", calMiladi: "Miladi:"
             }
         };
@@ -1217,8 +1235,7 @@
             const now = new Date();
             const faDate = now.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
             const enDate = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-            const label = { fa: '📅 ', en: '📅 ', tr: '📅 ', az: '📅 ' };
-            document.getElementById('datePill').innerText = label[currentLang] + (currentLang === 'fa' ? faDate : enDate);
+            document.getElementById('datePill').innerText = '📅 ' + (currentLang === 'fa' ? faDate : enDate);
 
             document.getElementById('cal-shamsi').innerText = faDate;
             document.getElementById('cal-miladi').innerText = now.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -1250,8 +1267,8 @@
             document.getElementById("mi-ring").innerText = t.ring;
             document.getElementById("mi-mwatch").innerText = t.mwatch;
             document.getElementById("mi-website").innerText = t.website;
-            document.getElementById("mi-export-sub").innerText = t.exportSub;
-            document.getElementById("mi-import-sub").innerText = t.importSub;
+            document.getElementById("mi-export-sub").innerText = t.exportSub + ' (به زودی)';
+            document.getElementById("mi-import-sub").innerText = t.importSub + ' (به زودی)';
             document.getElementById("mi-cosmetics").innerText = t.cosmetics;
             document.getElementById("mi-home").innerText = t.home;
             document.getElementById("mi-parts").innerText = t.parts;
@@ -1275,7 +1292,6 @@
             document.getElementById("btn-submit-order").innerText = t.btnSubmitOrder;
             document.getElementById("lbl-login").innerText = t.lblLogin;
 
-            // فوتر
             document.getElementById("ft-about-title").innerText = t.ftAboutTitle;
             document.getElementById("ft-about-text").innerText = t.ftAboutText;
             document.getElementById("ft-links-title").innerText = t.ftLinksTitle;
@@ -1287,7 +1303,6 @@
             document.getElementById("ft-loc").innerText = t.ftLoc;
             document.getElementById("ft-bottom").innerText = t.ftBottom;
 
-            // فیلترها
             const fBtns = document.querySelectorAll('#filterButtons .filter-btn');
             if (fBtns.length === 3) {
                 fBtns[0].innerText = t.filterAll;
@@ -1295,7 +1310,6 @@
                 fBtns[2].innerText = t.filterClothing;
             }
 
-            // تقویم
             document.getElementById("cal-title").innerText = t.calTitle;
             document.getElementById("cal-shamsi-label").innerText = t.calShamsi;
             document.getElementById("cal-miladi-label").innerText = t.calMiladi;
@@ -1324,7 +1338,6 @@
             updateRotatingContact();
         }
 
-        // دکمه شناور چرخشی بین ۵ سرویس
         const contactItems = [
             {
                 cls: 'wa',
