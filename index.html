@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      (function(){
+        document.documentElement.classList.add('i18n-loading');
+        try {
+          var lang = localStorage.getItem('nexorat_lang');
+          if (['fa','en','tr','az','ru','ar'].indexOf(lang) !== -1) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>NexoraT | فروشگاه آنلاین کالای دیجیتال، پوشاک و خدمات طراحی سایت</title>
+    <meta name="description" content="NexoraT - فروشگاه آنلاین کالای دیجیتال، پوشاک، خدمات طراحی سایت، هوش مصنوعی، صادرات و واردات با پرداخت ریالی.">
+    <meta name="keywords" content="NexoraT, فروشگاه آنلاین, گوشی هوشمند, طراحی سایت, هوش مصنوعی, صادرات, واردات">
+    <meta name="theme-color" content="#d4af37">
+    <style>
+        html.i18n-loading body { visibility: hidden !important; }
+        :root {
+            --bg: #000000; --text: #ffffff; --border: #333333;
+            --menu-bg: #0a0a0a; --gold: #d4af37; --gold-light: #f5d76e;
+            --sub-bg: #000000; --hover-text: #d4af37; --card-bg: #0f0f0f;
+            --pill-bg: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            --pill-shadow: rgba(212, 175, 55, 0.2);
+        }
+        body.light {
+            --bg: #f5f5f5; --text: #111111; --border: #cccccc;
+            --menu-bg: #ffffff; --gold: #b8860b; --gold-light: #d4af37;
+            --sub-bg: #ffffff; --hover-text: #b8860b; --card-bg: #ffffff;
+            --pill-bg: linear-gradient(135deg, #ffffff, #f0ece0);
+            --pill-shadow: rgba(184, 134, 11, 0.18);
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: var(--bg); color: var(--text); font-family: Tahoma, Arial, sans-serif;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.loaded { transition: background 0.3s, color 0.3s; }
+
+        .header-top {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 15px; background: var(--bg); border-bottom: 1px solid var(--gold);
+            position: sticky; top: 0; z-index: 500;
+            box-shadow: 0 2px 15px rgba(212, 175, 55, 0.15);
+            min-height: 66px;
+            will-change: transform;
+        }
+        .icon-btn {
+            background: #111; border: 1px solid var(--gold); color: var(--gold);
+            width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.2s; position: relative; padding: 0;
+        }
+        body.light .icon-btn { background: #fff; }
+        .icon-btn:hover { background: var(--gold); color: #000; }
+        .icon-btn svg { width: 22px; height: 22px; fill: currentColor; }
+        .header-title {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            font-weight: 900; font-size: 20px; letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        body.light .header-title {
+            background: linear-gradient(90deg, var(--gold), #5c4300, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .header-logo {
+            width: 42px; height: 42px; flex: 0 0 42px;
+            object-fit: contain; display: block; border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: #000;
+            box-shadow: 0 0 12px rgba(212,175,55,0.35);
+            -webkit-text-fill-color: initial;
+        }
+        .header-title span {
+            background: linear-gradient(90deg, var(--gold-light), #fff1b8, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 12px rgba(212,175,55,0.18);
+        }
+        body.light .header-title span {
+            background: linear-gradient(90deg, #b8860b, #4a3500, #d4af37);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+        @media (max-width: 380px) {
+            .header-title { font-size: 16px; gap: 5px; letter-spacing: 1px; }
+            .header-logo { width: 36px; height: 36px; flex-basis: 36px; }
+        }
+        .badge {
+            position: absolute; top: -6px; right: -6px; background: var(--gold); color: #000;
+            font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 50%;
+            min-width: 18px; text-align: center; display: none;
+        }
+        .badge.show { display: block; }
+
+        .mobile-menu {
+            display: none; padding: 10px; background: var(--menu-bg);
+            border: 1px solid var(--gold); margin: 8px 12px; border-radius: 14px;
+        }
+        .mobile-menu.open { display: block; }
+        .main-menu-title {
+            font-size: 15px; font-weight: bold; color: var(--gold); padding: 11px 10px;
+            border-bottom: 1px solid var(--border); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .sub-menu {
+            display: none; padding: 5px 15px 10px 10px; background: var(--sub-bg);
+            border-right: 3px solid var(--gold); margin: 5px 0 10px 0; border-radius: 5px;
+        }
+        .sub-menu.open { display: block; }
+        .sub-item {
+            padding: 7px 5px; font-size: 13px; color: var(--text); opacity: 0.85;
+            cursor: pointer; border-bottom: 1px dotted rgba(255,255,255,0.1);
+        }
+        body.light .sub-item { border-bottom-color: rgba(0,0,0,0.1); }
+        .sub-item:hover { color: var(--gold); opacity: 1; padding-right: 10px; }
+
+        .support-panel {
+            display: none; position: fixed; top: 68px; left: 15px; background: var(--menu-bg);
+            border: 1px solid var(--gold); border-radius: 16px; padding: 12px; z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); min-width: 240px;
+            flex-direction: column; gap: 8px;
+        }
+        body.light .support-panel { box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+        .support-panel.open { display: flex; }
+        .support-panel a {
+            display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
+            padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: bold;
+            transition: 0.2s;
+        }
+        .support-panel a:hover { transform: translateX(-4px); opacity: 0.9; }
+        .support-panel a svg { width: 22px; height: 22px; fill: currentColor; }
+        .support-panel a img.ico-img { width: 26px; height: 26px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
+        .support-panel a.wa { background: #25D366; color: #000; }
+        .support-panel a.bale { background: #f39c12; color: #000; }
+        .support-panel a.rubika { background: #6c5ce7; color: #fff; }
+        .support-panel a.tg { background: #0088cc; color: #fff; }
+        .support-panel a.ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #fff; opacity: 0.6; }
+        .support-panel a.call { background: #ffffff; color: #000000; }
+        .support-panel a.email { background: #111111; color: #ffffff; border: 1px solid var(--gold); }
+
+        .top-bar {
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            padding: 12px; flex-wrap: wrap; position: relative; z-index: 450;
+            min-height: 60px;
+        }
+        .lang-switch { position: relative; }
+        .lang-globe {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--pill-bg);
+            color: var(--text); border: 1px solid var(--gold);
+            padding: 8px 16px; border-radius: 30px; cursor: pointer;
+            font-size: 13px; font-weight: bold; font-family: inherit;
+            box-shadow: 0 0 15px var(--pill-shadow);
+            transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+        }
+        .lang-globe:hover { background: linear-gradient(135deg, var(--gold), #b8860b); color: #000; }
+        .lang-arrow { font-size: 10px; transition: transform 0.3s; }
+        .lang-globe.open .lang-arrow { transform: rotate(180deg); }
+        .lang-menu {
+            display: none; position: absolute; top: 100%; left: 50%;
+            transform: translateX(-50%); margin-top: 8px;
+            background: var(--menu-bg); border: 1px solid var(--gold);
+            border-radius: 14px; padding: 6px; min-width: 230px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 1000;
+            flex-direction: column; gap: 4px;
+        }
+        body.light .lang-menu { box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+        .lang-menu.open { display: flex; }
+        .lang-menu button {
+            display: flex; align-items: center; gap: 10px; width: 100%;
+            background: transparent; color: var(--text); border: 1px solid transparent;
+            padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 13px;
+            font-family: inherit; text-align: right;
+        }
+        .lang-menu button:hover, .lang-menu button.active {
+            background: rgba(212, 175, 55, 0.2); border-color: var(--gold); color: var(--gold); font-weight: bold;
+        }
+        html[dir="ltr"] .lang-menu button { text-align: left; }
+
+        .date-pill {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--pill-bg);
+            color: var(--text); border: 1px solid var(--gold);
+            padding: 8px 14px; border-radius: 30px; font-size: 12px; font-weight: bold;
+            box-shadow: 0 0 15px var(--pill-shadow);
+            transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+        }
+        .cal-btn {
+            display: flex; align-items: center; gap: 6px;
+            background: var(--pill-bg);
+            color: var(--gold); border: 1px solid var(--gold);
+            width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+            justify-content: center; transition: 0.2s;
+            box-shadow: 0 0 15px var(--pill-shadow);
+        }
+        .cal-btn:hover { background: var(--gold); color: #000; }
+        .cal-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .calendar-popup {
+            display: none; position: fixed; top: 130px; left: 50%;
+            transform: translateX(-50%); background: var(--menu-bg);
+            border: 2px solid var(--gold); border-radius: 16px; padding: 16px 20px;
+            z-index: 1200; text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.9); min-width: 260px;
+            animation: popFade 0.25s ease;
+        }
+        body.light .calendar-popup { box-shadow: 0 10px 35px rgba(0,0,0,0.2); }
+        .calendar-popup.open { display: block; }
+        .calendar-popup h3 {
+            color: var(--gold); margin: 0 0 10px; font-size: 15px;
+            border-bottom: 1px solid var(--gold); padding-bottom: 8px;
+        }
+        .calendar-row {
+            font-size: 14px; margin: 8px 0; display: flex;
+            justify-content: space-between; gap: 10px; direction: ltr;
+            color: var(--text);
+        }
+        .calendar-row strong { color: var(--gold); }
+        @keyframes popFade {
+            from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .banner {
+            margin: 16px 12px; position: relative; border-radius: 18px;
+            padding: 3px; background: #050505; overflow: hidden;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+            contain: paint;
+            isolation: isolate;
+        }
+        .banner::before {
+            content: ""; position: absolute; inset: -50%;
+            width: auto; height: auto;
+            background: conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgba(255,255,255,0.9) 345deg, #ffffff 360deg);
+            animation: rotateLight 4s linear infinite; z-index: 1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .banner-inner {
+            position: relative; z-index: 2; border-radius: 15px;
+            overflow: hidden; height: 170px; background: #000;
+        }
+        .banner-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @keyframes rotateLight {
+            from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+        }
+        @media (min-width: 768px) { .banner-inner { height: 240px; } }
+        @media (min-width: 1200px) { .banner-inner { height: 280px; } }
+
+        .section-box {
+            margin: 15px 12px; padding: 16px;
+            background: var(--card-bg); border: 1px solid var(--gold); border-radius: 18px;
+        }
+        .section-title {
+            color: var(--gold); font-size: 19px; font-weight: bold; margin-bottom: 15px;
+            border-right: 4px solid var(--gold); padding-right: 10px;
+        }
+        html[dir="ltr"] .section-title {
+            border-right: none; border-left: 4px solid var(--gold);
+            padding-right: 0; padding-left: 10px;
+        }
+
+        .search-filter-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+        .search-input {
+            width: 100%; padding: 11px 15px; border-radius: 12px;
+            border: 1px solid var(--gold); background: var(--bg); color: var(--text);
+            font-family: inherit; font-size: 14px; outline: none;
+        }
+        .search-input:focus { box-shadow: 0 0 0 3px rgba(212,175,55,0.25); }
+        .filter-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn {
+            background: transparent; color: var(--text); border: 1px solid var(--border);
+            padding: 7px 14px; border-radius: 20px; cursor: pointer; font-size: 13px;
+            font-family: inherit; transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gold); color: #000; border-color: var(--gold); font-weight: bold;
+        }
+
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px;
+            min-height: 180px;
+        }
+        .product-card {
+            background: linear-gradient(145deg, #121212, #050505);
+            border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px;
+            padding: 14px; text-align: center; transition: 0.3s;
+            position: relative; animation: cardFadeIn 0.5s ease both;
+        }
+        body.light .product-card { background: linear-gradient(145deg, #fff, #f0f0f0); }
+        .product-card:hover {
+            border-color: var(--gold); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+            transform: translateY(-4px);
+        }
+        .product-card.placeholder { border-style: dashed; opacity: 0.85; }
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .product-badge {
+            position: absolute; top: 8px; right: 8px;
+            background: #e74c3c; color: #fff; font-size: 10px; font-weight: bold;
+            padding: 3px 7px; border-radius: 6px;
+        }
+        .product-badge.new { background: #2ecc71; color: #000; }
+        .product-badge.soon { background: #f39c12; color: #000; }
+        .product-badge.sale { background: #e74c3c; color: #fff; }
+        .product-emoji { font-size: 42px; margin-bottom: 8px; }
+        .product-name { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+        .product-price {
+            color: var(--gold); font-size: 14px; font-weight: 900; margin-bottom: 10px;
+            display: inline-block; white-space: nowrap;
+        }
+        .product-stock { font-size: 11px; opacity: 0.75; margin-bottom: 6px; }
+        .placeholder-note { font-size: 12px; opacity: 0.7; margin: 8px 0; }
+        .btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #000; border: none; padding: 9px 14px; border-radius: 10px;
+            cursor: pointer; font-weight: 900; font-size: 13px; width: 100%; transition: 0.2s;
+        }
+        .btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+        .btn-secondary {
+            background: transparent; color: var(--gold); border: 1px solid var(--gold);
+            padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: bold;
+            font-size: 13px; width: 100%; transition: 0.2s;
+        }
+        .btn-secondary:hover { background: var(--gold); color: #000; }
+
+        .drawer {
+            display: none; position: fixed; top: 0; right: 0; width: 92%; max-width: 400px;
+            height: 100vh; background: var(--menu-bg); border-left: 2px solid var(--gold);
+            z-index: 1500; padding: 16px; overflow-y: auto;
+            box-shadow: -10px 0 35px rgba(0,0,0,0.85);
+        }
+        html[dir="ltr"] .drawer { right: auto; left: 0; border-left: none; border-right: 2px solid var(--gold); }
+        .drawer.open { display: block; }
+        .drawer-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--gold); padding-bottom: 10px; margin-bottom: 15px;
+        }
+        .drawer-header h2 { color: var(--gold); font-size: 18px; margin: 0; }
+        .close-btn {
+            background: none; border: 1px solid var(--border); color: var(--text);
+            font-size: 16px; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+        }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border); padding: 9px 0; font-size: 13px; gap: 6px;
+        }
+        .cart-item button {
+            background: #e74c3c; color: #fff; border: none; border-radius: 6px;
+            padding: 4px 8px; cursor: pointer; font-size: 11px;
+        }
+        .cart-total { color: var(--text); margin: 15px 0; font-size: 14px; }
+        .cart-total div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; margin-bottom: 5px; color: var(--gold); }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 10px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg); color: var(--text);
+            font-family: inherit; font-size: 13px;
+        }
+        .order-card {
+            border: 1px solid var(--gold); border-radius: 12px; padding: 12px;
+            margin-bottom: 12px; font-size: 13px; background: var(--bg);
+        }
+        .order-status {
+            color: #f39c12; font-weight: bold; padding: 2px 8px;
+            border: 1px solid #f39c12; border-radius: 6px; font-size: 11px;
+        }
+        .order-status.paid { color: #2ecc71; border-color: #2ecc71; }
+        .overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 1400;
+        }
+        .overlay.open { display: block; }
+
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+        }
+        .web-products-page[hidden] { display:none !important; }
+        body.web-products-open { overflow:hidden !important; }
+        .web-products-page {
+            position:fixed; inset:0; z-index:5000; display:flex; flex-direction:column;
+            width:100%; height:100vh; height:100dvh; max-width:none; margin:0;
+            padding:18px max(14px, calc((100vw - 1040px)/2)); border:0; border-radius:0;
+            overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+            background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.84)),
+              url('https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png') center center/cover fixed;
+            color:var(--text); min-height:100%;
+        }
+        .web-products-heading { position:sticky; top:-18px; z-index:2; display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--gold); background:rgba(0,0,0,.82); backdrop-filter:blur(8px); }
+        .web-products-heading h2 { margin:0; color:var(--gold); font-size:20px; flex:1; }
+        .web-products-heading .close-btn { flex:0 0 auto; }
+        .web-products-intro { line-height:1.9; opacity:.9; margin:14px 0 18px; }
+        .web-products-grid {
+            display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;
+            width:100%; padding:4px 2px 28px; overflow:visible; max-height:none;
+            align-content:start; scroll-behavior:smooth;
+        }
+        .web-product-card,.web-product-empty {
+            min-width:0; width:100%; min-height:0; display:flex; flex-direction:column;
+            align-items:stretch; text-align:center; padding:12px; border:1px solid var(--gold);
+            border-radius:16px; background:rgba(0,0,0,.76); box-shadow:0 8px 24px rgba(0,0,0,.25);
+        }
+        .web-product-card h3,.web-product-empty h3 { color:var(--gold); margin:12px 0 6px; font-size:15px; overflow-wrap:anywhere; }
+        .web-product-card .web-price,.web-product-empty .web-price { font-weight:800; margin:8px 0 12px; color:var(--gold); }
+        .web-product-card .web-product-image,.web-product-card .web-product-placeholder-image,
+        .web-product-empty .web-product-placeholder-image {
+            display:flex; width:100%; aspect-ratio:1/1; height:auto; min-height:0; object-fit:cover;
+            align-items:center; justify-content:center; border-radius:12px;
+            border:1px dashed rgba(212,175,55,.65); background:rgba(0,0,0,.42); color:var(--gold); font-size:42px;
+        }
+        .web-product-card .btn,.web-product-empty .btn { display:block; width:100%; min-width:0; margin-top:auto; text-decoration:none; }
+        .web-product-empty .btn[disabled] { opacity:.48; cursor:not-allowed; }
+        @media(min-width:900px) { .web-products-grid { gap:20px; } .web-product-card,.web-product-empty { padding:16px; } }
+        @media(max-width:360px) { .web-products-grid { gap:9px; } .web-product-card,.web-product-empty { padding:8px; } .web-product-card h3,.web-product-empty h3 { font-size:13px; } }
+
+        .service-card {
+            background: linear-gradient(145deg, #121212, #050505);
+            border: 1px solid rgba(212,175,55,0.35); border-radius: 14px;
+            padding: 16px; text-align: center;
+        }
+        body.light .service-card { background: linear-gradient(145deg, #fff, #f0f0f0); }
+        .service-title { color: var(--gold); font-weight: bold; font-size: 15px; margin-bottom: 6px; }
+        .service-price { font-size: 13px; margin-bottom: 10px; color: var(--text); font-weight: bold; }
+        .service-features { font-size: 12px; opacity: 0.85; line-height: 1.7; margin-bottom: 10px; }
+
+        .reviews-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+        }
+        .review-card {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px; font-size: 13px;
+        }
+        .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 6px; }
+        .review-name { font-weight: bold; margin-top: 8px; font-size: 12px; opacity: 0.85; }
+
+        .toast-container {
+            position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%);
+            z-index: 3000; display: flex; flex-direction: column; gap: 8px;
+            align-items: center; pointer-events: none;
+        }
+        .toast {
+            background: #111; color: #fff; border: 1px solid var(--gold);
+            padding: 12px 20px; border-radius: 12px; font-size: 13px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+            max-width: 90vw; text-align: center;
+        }
+        .toast.success { border-color: #2ecc71; color: #2ecc71; }
+        .toast.error { border-color: #e74c3c; color: #e74c3c; }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes toastOut { to { opacity: 0; transform: translateY(-15px); } }
+
+        .wa-floating {
+            position: fixed; bottom: 22px; left: 22px;
+            width: 62px; height: 62px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; color: #fff;
+            z-index: 2000; transition: all 0.4s ease;
+            animation: waPulse 2s infinite;
+            background: #25D366;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            will-change: transform;
+        }
+        .wa-floating:hover { transform: scale(1.12) rotate(-5deg); animation-play-state: paused; }
+        .wa-floating svg { width: 30px; height: 30px; fill: currentColor; }
+        .wa-floating img.ico-img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; padding: 3px; }
+        .wa-floating.wa { background: #25D366; color: #000; box-shadow: 0 6px 22px rgba(37,211,102,0.6); }
+        .wa-floating.bale { background: #f39c12; color: #000; box-shadow: 0 6px 22px rgba(243,156,18,0.6); }
+        .wa-floating.rubika { background: #6c5ce7; color: #fff; box-shadow: 0 6px 22px rgba(108,92,231,0.6); }
+        .wa-floating.tg { background: #0088cc; color: #fff; box-shadow: 0 6px 22px rgba(0,136,204,0.6); }
+        .wa-floating.ig { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; box-shadow: 0 6px 22px rgba(220,39,67,0.6); }
+        .wa-floating.call { background: #ffffff; color: #000; box-shadow: 0 6px 22px rgba(255,255,255,0.5); }
+        .wa-floating.email { background: #111111; color: #fff; border: 1px solid var(--gold); box-shadow: 0 6px 22px rgba(212,175,55,0.6); }
+
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212,175,55,0.5); }
+            70% { box-shadow: 0 0 0 16px rgba(212,175,55,0); }
+            100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); }
+        }
+        .wa-tooltip {
+            position: absolute; left: 74px; background: #111; color: #fff;
+            padding: 6px 12px; border-radius: 8px; font-size: 12px; white-space: nowrap;
+            opacity: 0; pointer-events: none; transition: all 0.3s ease;
+            border: 1px solid var(--gold); transform: translateX(-8px);
+        }
+        .wa-floating:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+        @media (max-width: 600px) {
+            .wa-tooltip { display: none; }
+            .wa-floating { width: 56px; height: 56px; bottom: 18px; left: 18px; }
+            .wa-floating img.ico-img { width: 32px; height: 32px; }
+        }
+
+        .site-footer {
+            margin-top: 40px; padding: 25px 15px 15px;
+            background: linear-gradient(180deg, #050505, #000);
+            border-top: 2px solid var(--gold);
+        }
+        body.light .site-footer { background: linear-gradient(180deg, #fff, #eee); }
+        .footer-logo-box {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; margin-bottom: 20px; text-align: center;
+        }
+        .logo-rect {
+            width: 280px; max-width: 90%; height: 155px;
+            border-radius: 16px; border: 2px solid var(--gold);
+            box-shadow: 0 0 25px rgba(212,175,55,0.55);
+            overflow: hidden; background: #000; margin-bottom: 10px;
+        }
+        .logo-rect img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
+        }
+        .footer-brand-name {
+            font-size: 22px; font-weight: 900; letter-spacing: 3px; margin-top: 4px;
+            background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        body.light .footer-brand-name {
+            background: linear-gradient(90deg, var(--gold), #4a3500, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .footer-brand-sub { font-size: 11px; color: var(--gold); letter-spacing: 2px; margin-top: 2px; }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px; max-width: 1000px; margin: 0 auto 20px;
+        }
+        .footer-col h4 {
+            color: var(--gold); font-size: 15px; margin: 0 0 10px;
+            border-bottom: 1px solid var(--gold); padding-bottom: 6px;
+        }
+        .footer-col p, .footer-col ul li { font-size: 13px; line-height: 1.8; opacity: 0.85; margin: 0; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li a { color: var(--text); text-decoration: none; }
+        .footer-col ul li a:hover { color: var(--gold); }
+
+        .footer-social-inline { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+        .footer-social-inline a {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease;
+            border: 1px solid var(--gold);
+        }
+        .footer-social-inline a svg { width: 20px; height: 20px; fill: currentColor; }
+        .footer-social-inline a img.ico-img { width: 26px; height: 26px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
+        .footer-social-inline a:hover { transform: translateY(-4px) scale(1.08); }
+        .footer-social-inline a.social-wa { background: #25D366; color: #000; }
+        .footer-social-inline a.social-bale { background: #f39c12; color: #000; }
+        .footer-social-inline a.social-rubika { background: #6c5ce7; color: #fff; }
+        .footer-social-inline a.social-tg { background: #0088cc; color: #fff; }
+        .footer-social-inline a.social-ig { background: linear-gradient(45deg,#f09433,#dc2743,#bc1888); color: #fff; opacity: 0.5; }
+
+        .footer-bottom {
+            text-align: center; font-size: 12px; opacity: 0.7;
+            padding-top: 12px; border-top: 1px solid var(--border);
+        }
+
+        .enamad-box {
+            display: flex; justify-content: center; align-items: center;
+            margin: 15px auto 0; padding: 8px;
+            background: #ffffff; border-radius: 12px;
+            width: fit-content; box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            border: 1px solid var(--gold);
+            min-height: 106px;
+        }
+        .enamad-box img { width: 90px; height: 90px; object-fit: contain; display: block; }
+
+        .form-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2500; overflow-y: auto; padding: 20px;
+        }
+        body.light .form-modal { background: rgba(255,255,255,0.85); }
+        .form-modal.open { display: block; }
+        .form-modal-content {
+            max-width: 500px; margin: 20px auto; background: var(--menu-bg);
+            border: 2px solid var(--gold); border-radius: 18px; padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+        }
+        body.light .form-modal-content { box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+        .form-modal-content h3 {
+            color: var(--gold); text-align: center; margin: 0 0 15px;
+            border-bottom: 1px solid var(--gold); padding-bottom: 10px;
+        }
+        .form-modal-content .close-btn { display: block; margin: 15px auto 0; }
+
+        .rotating-btn {
+            position: relative; overflow: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        .rotating-btn.wa { background: #25D366; color: #000; }
+        .rotating-btn.tg { background: #0088cc; color: #fff; }
+        .rotating-btn.rubika { background: #6c5ce7; color: #fff; }
+        .rotating-btn.bale { background: #f39c12; color: #000; }
+
+        .header-top, .banner, .section-box, .site-footer {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        .auth-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 2600; overflow-y: auto; padding: 20px;
+            backdrop-filter: blur(6px);
+        }
+        body.light .auth-modal { background: rgba(0,0,0,0.6); }
+        .auth-modal.open { display: block; }
+        .auth-content {
+            max-width: 430px; margin: 20px auto;
+            background: linear-gradient(180deg, #141106 0%, var(--menu-bg) 38%);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            box-shadow: 0 10px 45px rgba(0,0,0,0.9);
+            overflow: hidden;
+            animation: popFade 0.3s ease;
+        }
+        body.light .auth-content {
+            background: linear-gradient(180deg, #fff8dc 0%, var(--menu-bg) 38%);
+            box-shadow: 0 10px 45px rgba(0,0,0,0.25);
+        }
+        .auth-banner {
+            width: 100%; height: 140px; object-fit: cover; display: block;
+            border-bottom: 2px solid var(--gold);
+            background: #000;
+        }
+        .auth-body { padding: 20px; }
+        .auth-body h3 {
+            color: var(--gold); text-align: center; margin: 0 0 18px;
+            font-size: 18px;
+        }
+        .auth-body .form-group { margin-bottom: 12px; }
+        .auth-body .form-group label {
+            display: block; font-size: 12px; margin-bottom: 5px;
+            color: var(--gold); font-weight: bold;
+        }
+        .auth-body .form-group input {
+            width: 100%; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg); color: var(--text);
+            font-family: inherit; font-size: 13px; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .auth-body .form-group input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+        }
+        .auth-body .btn { margin-top: 6px; }
+        .auth-body .close-btn { width: 100%; margin-top: 10px; }
+
+        .member-portal-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 2650; overflow-y: auto; padding: 18px;
+            backdrop-filter: blur(6px);
+        }
+        body.light .member-portal-modal { background: rgba(0,0,0,0.6); }
+        .member-portal-modal.open { display: block; }
+        .member-portal-content {
+            max-width: 540px; margin: 18px auto;
+            background: linear-gradient(180deg, #141106 0%, var(--menu-bg) 35%);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 45px rgba(0,0,0,0.9);
+            animation: popFade 0.25s ease;
+        }
+        body.light .member-portal-content {
+            background: linear-gradient(180deg, #fff8dc 0%, var(--menu-bg) 35%);
+            box-shadow: 0 12px 45px rgba(0,0,0,0.25);
+        }
+        .member-portal-body { padding: 18px; }
+        .member-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 16px; }
+        .order-detail-box {
+            margin-top: 10px; padding: 10px; border-radius: 10px;
+            border: 1px dashed var(--gold); background: var(--menu-bg); font-size: 12px;
+        }
+
+        .status-steps {
+            display: flex; justify-content: space-between;
+            margin: 10px 0; gap: 4px; flex-wrap: wrap;
+        }
+        .status-step {
+            flex: 1; min-width: 60px; text-align: center;
+            font-size: 10px; padding: 6px 4px; border-radius: 6px;
+            background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border);
+            opacity: 0.5;
+        }
+        .status-step.done {
+            background: rgba(46,204,113,0.2);
+            border-color: #2ecc71;
+            color: #2ecc71;
+            opacity: 1;
+            font-weight: bold;
+        }
+        .status-step.current {
+            background: rgba(212,175,55,0.3);
+            border-color: var(--gold);
+            color: var(--gold);
+            opacity: 1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <button class="icon-btn" onclick="toggleMenu('mobileMenu')" title="منو">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+        <div class="header-title">
+            <img class="header-logo" src="https://i.ibb.co/TMvK5WQ8/file-00000000e94891f495b25e9532300667.png" alt="لوگوی NexoraT">
+            <span>NexoraT</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+            <button class="icon-btn" onclick="toggleTheme()" title="تم">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.1-1-.2-1.5A7 7 0 0 1 12 3z"/></svg>
+            </button>
+            <button class="icon-btn" onclick="openDrawer('cartDrawer')" title="سبد خرید">
+                <svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 2h2l2.6 12.4A2 2 0 0 0 11.6 16H18a2 2 0 0 0 2-1.6L21.5 6H7.2L6.8 4H5V2z"/></svg>
+                <span class="badge" id="cartBadge">0</span>
+            </button>
+            <button class="icon-btn" onclick="toggleMenu('supportPanel')" title="پشتیبانی">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10v4a2 2 0 0 0 2 2h1v-6H4v-1a8 8 0 1 1 16 0v1h-1v6h1a2 2 0 0 0 2-2v-4A10 10 0 0 0 12 2z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="main-menu-title" onclick="toggleSub('subDigital')" id="mi-digital">📱 کالای دیجیتال ▾</div>
+        <div class="sub-menu" id="subDigital">
+            <div class="sub-item" onclick="openWebProducts('mobile')" id="mi-mobile">موبایل</div>
+            <div class="sub-item" onclick="openWebProducts('laptop')" id="mi-laptop">لپ‌تاپ</div>
+            <div class="sub-item" onclick="quickFilter('digital','هدفون')" id="mi-headphone">هدفون</div>
+            <div class="sub-item" onclick="openWebProducts('watch')" id="mi-watch">ساعت هوشمند</div>
+        </div>
+
+        <div class="main-menu-title" onclick="toggleSub('subInternet')" id="mi-internet">💻 خدمات اینترنتی ▾</div>
+        <div class="sub-menu" id="subInternet">
+            <div class="sub-item" onclick="toggleSub('subAI')" id="mi-ai">🤖 هوش مصنوعی ▾</div>
+            <div class="sub-menu" id="subAI" style="margin-right:10px;">
+                <div class="sub-item" onclick="showAI('ChatGPT')">ChatGPT</div>
+                <div class="sub-item" onclick="showAI('DeepSeek')">DeepSeek</div>
+                <div class="sub-item" onclick="showAI('Claude')">Claude</div>
+            </div>
+            <div class="sub-item" onclick="toggleSub('subWebDesign')" id="mi-webdesign">🌐 طراحی سایت ▾</div>
+            <div class="sub-menu" id="subWebDesign" style="margin-right:10px;">
+                <div class="sub-item" onclick="openWebProducts('shop')" id="mi-web-shop">سایت فروشگاهی</div>
+                <div class="sub-item" onclick="openWebProducts('corporate')" id="mi-web-corporate">سایت شرکتی</div>
+                <div class="sub-item" onclick="openWebProducts('edu')" id="mi-web-edu">سایت آموزشی</div>
+                <div class="sub-item" onclick="openWebProducts('personal')" id="mi-web-personal">سایت شخصی</div>
+                <div class="sub-item" onclick="openCustomDesignPage()" id="mi-web-custom">سایت با طرح دلخواه کاربر</div>
+            </div>
+        </div>
+
+        <div class="main-menu-title" onclick="openPortfolio()" id="mi-portfolio">🖼️ نمونه‌کار و پروژه‌ها</div>
+        <div class="main-menu-title" onclick="openAuthModal()" id="mi-customer">👤 ورود ـ عضویت</div>
+    </div>
+
+    <div class="support-panel" id="supportPanel">
+        <a class="wa" href="https://wa.me/989185497581" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.6.4 1.3 1.3 2.5 2.4 3.4 1.3 1.1 2.8 1.8 4.2 1.8.6 0 1.2-.2 1.7-.6.2-.2.4-.5.4-.8v-.5c0-.2-.1-.3-.3-.4z"/></svg>
+            <span id="ms-wa-text">واتساپ</span>
+        </a>
+        <a class="bale" href="https://ble.ir/NexoraT" target="_blank">
+            <img class="ico-img" src="https://i.ibb.co/MyVxKpnT/MG-20261227-175403.jpg" alt="بله">
+            <span id="ms-bale-text">بله</span>
+        </a>
+        <a class="rubika" href="https://rubika.ir/NexoraT" target="_blank">
+            <img class="ico-img" src="https://i.ibb.co/DD9fwRxF/MG-20261227-175324.jpg" alt="روبیکا">
+            <span id="ms-rubika-text">روبیکا</span>
+        </a>
+        <a class="tg" href="https://t.me/Nexoratir" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.6 13.4 1.7 11.9c-1.1-.3-1.1-1.1.2-1.6l18.3-7.1c.9-.3 1.7.2 1.7 1.2z"/></svg>
+            <span id="ms-tg-text">تلگرام</span>
+        </a>
+        <a class="ig" href="https://instagram.com/nexorat.ir" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2C21.3 1.3 20.6.9 19.8.6c-.8-.3-1.6-.5-2.9-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z"/></svg>
+            <span id="ms-ig-text">اینستاگرام (به زودی)</span>
+        </a>
+        <a class="call" href="tel:+989185497581">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+            <span id="ms-call-text">تماس</span>
+        </a>
+        <a class="email" href="mailto:shahituraltcaz1258@gmail.com">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span id="ms-email-text">ایمیل</span>
+        </a>
+    </div>
+
+    <div class="top-bar">
+        <div class="lang-switch">
+            <button class="lang-globe" onclick="toggleLangMenu()" id="langGlobeBtn">
+                <span id="currentLangFlag">🇮🇷</span>
+                <span id="currentLangName">فارسی (ریال)</span>
+                <span class="lang-arrow">▾</span>
+            </button>
+            <div class="lang-menu" id="langMenu">
+                <button onclick="setLang('fa')" data-lang="fa"><span>🇮🇷</span> فارسی (ریال)</button>
+                <button onclick="setLang('en')" data-lang="en"><span>🇬🇧</span> English (USD $)</button>
+                <button onclick="setLang('tr')" data-lang="tr"><span>🇹🇷</span> Türkçe (Lira ₺)</button>
+                <button onclick="setLang('az')" data-lang="az"><span>🇦🇿</span> Azərbaycanca (Manat ₼)</button>
+                <button onclick="setLang('ru')" data-lang="ru"><span>🇷🇺</span> Русский (Ruble ₽)</button>
+                <button onclick="setLang('ar')" data-lang="ar"><span>🇸🇦</span> العربية (Riyal ﷼)</button>
+            </div>
+        </div>
+        <div class="date-pill" id="datePill">📅 ...</div>
+        <button class="cal-btn" onclick="toggleCalendar()" title="تقویم">
+            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+        </button>
+    </div>
+
+    <div class="calendar-popup" id="calendarPopup">
+        <h3 id="cal-title">📅 تاریخ امروز</h3>
+        <div class="calendar-row"><strong id="cal-shamsi-label">شمسی:</strong> <span id="cal-shamsi">-</span></div>
+        <div class="calendar-row"><strong id="cal-miladi-label">میلادی:</strong> <span id="cal-miladi">-</span></div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-inner">
+            <img src="https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png" alt="بنر فروشگاه NexoraT">
+        </div>
+    </div>
+
+    <div class="section-box">
+        <h2 class="section-title" id="products-title">محصولات ویژه</h2>
+        <div class="search-filter-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="جستجوی محصول..." oninput="applyFilters()">
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-cat="all" onclick="setCategory('all')">همه</button>
+                <button class="filter-btn" data-cat="digital" onclick="setCategory('digital')">دیجیتال</button>
+                <button class="filter-btn" data-cat="clothing" onclick="setCategory('clothing')">پوشاک</button>
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <section class="web-products-page" id="webProductsPersonalPage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsPersonalTitle"></h2></div>
+        <p id="webProductsPersonalIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsPersonalGrid"></div>
+    </section>
+    <section class="web-products-page" id="webProductsCorporatePage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsCorporateTitle"></h2></div>
+        <p id="webProductsCorporateIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsCorporateGrid"></div>
+    </section>
+    <section class="web-products-page" id="webProductsShopPage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsShopTitle"></h2></div>
+        <p id="webProductsShopIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsShopGrid"></div>
+    </section>
+    <section class="web-products-page" id="webProductsEduPage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsEduTitle"></h2></div>
+        <p id="webProductsEduIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsEduGrid"></div>
+    </section>
+    <section class="web-products-page" id="webProductsMobilePage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsMobileTitle"></h2></div>
+        <p id="webProductsMobileIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsMobileGrid"></div>
+    </section>
+    <section class="web-products-page" id="webProductsLaptopPage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsLaptopTitle"></h2></div>
+        <p id="webProductsLaptopIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsLaptopGrid"></div>
+    </section>
+    <section class="web-products-page" id="webProductsWatchPage" aria-live="polite" hidden>
+        <div class="web-products-heading"><button class="close-btn" type="button" onclick="closeWebProducts()" aria-label="Back">✕</button><h2 id="webProductsWatchTitle"></h2></div>
+        <p id="webProductsWatchIntro" class="web-products-intro"></p><div class="web-products-grid" id="webProductsWatchGrid"></div>
+    </section>
+
+    <div class="section-box" id="servicesSection">
+        <h2 class="section-title" id="services-title">خدمات طراحی سایت و هوش مصنوعی</h2>
+        <div class="services-grid" id="servicesGrid"></div>
+    </div>
+
+    <div class="section-box">
+        <h2 class="section-title" id="reviews-title">نظرات مشتریان</h2>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+
+    <div class="drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h2 id="cart-title">سبد خرید</h2>
+            <button class="close-btn" onclick="closeDrawer('cartDrawer')">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">جمع کل: 0</div>
+        <button class="btn" onclick="showOrderForm()" id="btn-checkout">ثبت سفارش</button>
+
+        <div id="orderForm" style="display:none; margin-top:15px;">
+            <div class="form-group">
+                <label id="lbl-name">نام و نام خانوادگی</label>
+                <input type="text" id="customerName" placeholder="علی رضایی">
+            </div>
+            <div class="form-group">
+                <label id="lbl-phone">شماره تماس</label>
+                <input type="tel" id="customerPhone" placeholder="09xxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label id="lbl-pay">روش پرداخت</label>
+                <select id="paymentMethod">
+                    <option value="iran_online" id="opt-pay1">💳 پرداخت اینترنتی ریالی (زرین‌پال)</option>
+                    <option value="iran_card" id="opt-pay2">🏦 کارت به کارت بانکی ایران</option>
+                    <option value="intl" id="opt-pay3">🌍 پرداخت بین‌المللی (هماهنگی در واتساپ)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="lbl-address">آدرس / توضیحات</label>
+                <textarea id="customerAddress" rows="2" placeholder="آدرس کامل"></textarea>
+            </div>
+            <button class="btn" onclick="placeOrder()" id="btn-submit-order">تایید و ثبت سفارش</button>
+        </div>
+    </div>
+
+    <div class="drawer" id="customerDrawer">
+        <div class="drawer-header">
+            <h2 id="customer-title">ورود ـ عضویت</h2>
+            <button class="close-btn" onclick="closeDrawer('customerDrawer')">✕</button>
+        </div>
+        <div class="form-group">
+            <label id="lbl-login">شماره تماس خود را وارد کنید:</label>
+            <input type="tel" id="loginPhone" placeholder="09xxxxxxxxx">
+        </div>
+        <button class="btn" onclick="showMyOrders()" id="btn-my-orders">مشاهده سفارش‌های من</button>
+        <div id="myOrders" style="margin-top:15px;"></div>
+    </div>
+
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <img class="auth-banner" src="https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png" alt="بنر NexoraT">
+            <div class="auth-body">
+                <h3 id="authTitle">👤 ورود ـ عضویت</h3>
+                <div style="display:flex; gap:8px; margin-bottom:14px;">
+                    <button type="button" class="btn" id="tabRegisterBtn" onclick="switchAuthMode('register')">عضویت</button>
+                    <button type="button" class="btn-secondary" id="tabLoginBtn" onclick="switchAuthMode('login')">ورود</button>
+                </div>
+
+                <div id="registerFields">
+                    <div class="form-group">
+                        <label for="regFirstName">نام</label>
+                        <input type="text" id="regFirstName" placeholder="مثلاً علی">
+                    </div>
+                    <div class="form-group">
+                        <label for="regLastName">نام خانوادگی</label>
+                        <input type="text" id="regLastName" placeholder="مثلاً رضایی">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">شماره همراه</label>
+                        <input type="tel" id="regPhone" placeholder="09xxxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">ایمیل</label>
+                    <input type="email" id="regEmail" placeholder="example@email.com" dir="ltr">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">رمز عبور (حداقل ۶ کاراکتر)</label>
+                    <input type="password" id="regPassword" placeholder="********" dir="ltr">
+                </div>
+
+                <button type="button" class="btn" id="authSubmitBtn" onclick="submitRealAuth()">✅ عضویت</button>
+                <button type="button" class="close-btn" onclick="closeAuthModal()">بستن</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="member-portal-modal" id="memberPortalModal">
+        <div class="member-portal-content">
+            <img class="auth-banner" src="https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png" alt="بنر NexoraT">
+            <div class="member-portal-body">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--gold); padding-bottom:10px;">
+                    <div>
+                        <div style="color:var(--gold); font-weight:bold; font-size:16px;" id="portalMemberName">حساب کاربری</div>
+                        <div style="font-size:12px; opacity:0.8;" id="portalMemberMeta"></div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="close-btn" onclick="refreshPortalOrders()" title="بروزرسانی">↻</button>
+                        <button type="button" class="close-btn" onclick="closeMemberPortal()">✕</button>
+                    </div>
+                </div>
+
+                <div class="member-tabs">
+                    <button type="button" class="btn" id="tabOrderDetailsBtn" onclick="switchPortalTab('details')">جزئیات سفارش مشتری</button>
+                    <button type="button" class="btn-secondary" id="tabOrderTrackingBtn" onclick="switchPortalTab('tracking')">پیگیری وضعیت سفارش</button>
+                </div>
+
+                <div id="portalOrdersContainer"></div>
+
+                <div style="display:flex; gap:8px; margin-top:14px;">
+                    <button type="button" class="btn-secondary" onclick="logoutCustomer()">خروج از حساب</button>
+                    <button type="button" class="close-btn" onclick="closeMemberPortal()">بستن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-modal" id="webFormModal">
+        <div class="form-modal-content">
+            <h3 id="webFormTitle">فرم درخواست طراحی سایت</h3>
+            <div class="custom-design-notice" id="customDesignNotice" hidden>قبل از پر کردن فرم، لطفاً از طریق بخش پشتیبانی با ما در ارتباط باشید.</div>
+            <div class="form-group">
+                <label id="wf-lbl1">۱. آیا دامنه‌ای برای سایت دارید؟</label>
+                <input type="text" id="wf-domain" placeholder="مثلاً example.ir یا ندارم">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl2">۲. نام سایت یا نام شرکت</label>
+                <input type="text" id="wf-company" placeholder="نام برند / شرکت">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl3">۳. نوع کسب‌وکار شما چیست؟</label>
+                <input type="text" id="wf-business" placeholder="مثلاً پوشاک، رستوران، خدمات...">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl4">۴. رنگ‌های مورد علاقه برای سایت</label>
+                <input type="text" id="wf-color" placeholder="مثلاً مشکی و طلایی">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl5">۵. آدرس اینماد (در صورت وجود)</label>
+                <input type="url" id="wf-enamad" placeholder="https://trustseal.enamad.ir/...">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl6">۶. زمان تحویل مورد انتظار</label>
+                <input type="text" id="wf-time" placeholder="مثلاً ۲ هفته">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl7">۷. شماره تماس شما</label>
+                <input type="tel" id="wf-phone" placeholder="09xxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label id="wf-lbl8">۸. توضیحات و نیازهای خاص</label>
+                <textarea id="wf-desc" rows="2" placeholder="هر توضیحی که لازم می‌دونید"></textarea>
+            </div>
+            <button class="btn rotating-btn wa" id="wf-submit-btn" onclick="submitWebForm()">ارسال درخواست به واتساپ</button>
+            <button class="close-btn" style="width:100%; margin-top:10px;" onclick="closeWebForm()" id="wf-close-btn">بستن</button>
+        </div>
+    </div>
+
+    <div class="form-modal" id="portfolioModal">
+        <div class="form-modal-content" style="max-width: 700px;">
+            <h3 id="portfolio-modal-title">🖼️ نمونه‌کار و پروژه‌ها</h3>
+            <div class="services-grid" id="portfolioGrid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="service-card">
+                    <div class="service-title" id="port-title1">🌐 سایت فروشگاهی NexoraT</div>
+                    <div class="service-features" id="port-desc1">طراحی اختصاصی فروشگاه آنلاین با چندزبانه و پرداخت ریالی</div>
+                    <a class="btn" href="https://nexorat.ir" target="_blank" id="port-btn1">مشاهده سایت</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-title" id="port-title2">🎨 لوگو و برندینگ NexoraT</div>
+                    <div class="service-features" id="port-desc2">طراحی هویت بصری کامل برند</div>
+                    <a class="btn" href="https://wa.me/989185497581?text=سلام،%20نمونه‌کار%20لوگو%20رو%20می‌خوام%20ببینم" target="_blank" id="port-btn2">درخواست دمو</a>
+                </div>
+            </div>
+            <button class="close-btn" style="width:100%; margin-top:15px;" onclick="closePortfolio()" id="port-close-btn">بستن</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <a class="wa-floating wa" id="rotatingContact" href="https://wa.me/989185497581" target="_blank">
+        <span id="rotatingIcon"></span>
+        <span class="wa-tooltip" id="rotatingTooltip">پشتیبانی واتساپ</span>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-logo-box">
+            <div class="logo-rect">
+                <img src="https://i.ibb.co/cKBH5SRw/file-000000009e8c92108f90110ca9123a18.png" alt="لوگوی NexoraT">
+            </div>
+            <div class="footer-brand-name">NEXORAT</div>
+            <div class="footer-brand-sub">SHOP • ADS • BUSINESS</div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 id="ft-about-title">درباره NexoraT</h4>
+                <p id="ft-about-text">فروشگاه آنلاین کالای دیجیتال، پوشاک و خدمات طراحی سایت، هوش مصنوعی، صادرات و واردات با پشتیبانی چندزبانه و پرداخت ریالی.</p>
+            </div>
+            <div class="footer-col">
+                <h4 id="ft-links-title">دسترسی سریع</h4>
+                <ul>
+                    <li><a href="#" onclick="openDrawer('cartDrawer')" id="ft-cart">سبد خرید</a></li>
+                    <li><a href="https://wa.me/989185497581" target="_blank" id="ft-support">پشتیبانی واتساپ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 id="ft-contact-title">تماس با ما</h4>
+                <ul>
+                    <li>📞 <a href="tel:+989185497581">۰۹۱۸۵۴۹۷۵۸۱</a></li>
+                    <li>✉️ <a href="mailto:shahituraltcaz1258@gmail.com" id="ft-email">shahituraltcaz1258@gmail.com</a></li>
+                    <li id="ft-loc">📍 ایران - پرداخت ریالی فعال</li>
+                </ul>
+                <div class="footer-social-inline">
+                    <a class="social-wa" href="https://wa.me/989185497581" target="_blank" title="واتساپ">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.6.4 1.3 1.3 2.5 2.4 3.4 1.3 1.1 2.8 1.8 4.2 1.8.6 0 1.2-.2 1.7-.6.2-.2.4-.5.4-.8v-.5c0-.2-.1-.3-.3-.4z"/></svg>
+                    </a>
+                    <a class="social-bale" href="https://ble.ir/NexoraT" target="_blank" title="بله">
+                        <img class="ico-img" src="https://i.ibb.co/MyVxKpnT/MG-20261227-175403.jpg" alt="بله">
+                    </a>
+                    <a class="social-rubika" href="https://rubika.ir/NexoraT" target="_blank" title="روبیکا">
+                        <img class="ico-img" src="https://i.ibb.co/DD9fwRxF/MG-20261227-175324.jpg" alt="روبیکا">
+                    </a>
+                    <a class="social-tg" href="https://t.me/Nexoratir" target="_blank" title="تلگرام">
+                        <svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.6 13.4 1.7 11.9c-1.1-.3-1.1-1.1.2-1.6l18.3-7.1c.9-.3 1.7.2 1.7 1.2z"/></svg>
+                    </a>
+                    <a class="social-ig" href="https://instagram.com/nexorat.ir" target="_blank" title="اینستاگرام (به زودی)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2C21.3 1.3 20.6.9 19.8.6c-.8-.3-1.6-.5-2.9-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="enamad-box">
+            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9522990&Code=PV37lkzFPtANUT3BcOARkxSvrREb3qCE'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9522990&Code=PV37lkzFPtANUT3BcOARkxSvrREb3qCE' alt='' style='cursor:pointer' code='PV37lkzFPtANUT3BcOARkxSvrREb3qCE'></a>
+        </div>
+
+        <div class="footer-bottom" id="ft-bottom">© 2026 NexoraT - تمامی حقوق محفوظ است.</div>
+    </footer>
+
+    <script>
+        const SUPABASE_URL = 'https://xskslkqquozphsggekfu.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhza3Nsa3FxdW96cGhzZ2dla2Z1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMTYzMTcsImV4cCI6MjExMzg5MjMxN30.MjO03sEe-GPClcmdHujLyX5hT-MEhDXstksKK3LhqK8';
+
+        const ADMIN_WA = '989185497581';
+        const ADMIN_BALE = 'NexoraT';
+        const ADMIN_RUBIKA = 'NexoraT';
+        const ADMIN_TG = 'Nexoratir';
+
+        let currentLang = (() => { try { const saved = localStorage.getItem('nexorat_lang'); return ['fa','en','tr','az','ru','ar'].includes(saved) ? saved : 'fa'; } catch (e) { return 'fa'; } })();
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let cachedProducts = [];
+        let cart = JSON.parse(localStorage.getItem('nexorat_cart') || '[]');
+
+        const currencyRates = {
+            fa: { rate: 1, symbol: 'تومان', decimals: 0, locale: 'fa-IR' },
+            en: { rate: 1 / 600000, symbol: '$', decimals: 2, locale: 'en-US' },
+            tr: { rate: 1 / 18000, symbol: '₺', decimals: 2, locale: 'tr-TR' },
+            az: { rate: 1 / 350000, symbol: '₼', decimals: 2, locale: 'az-AZ' },
+            ru: { rate: 1 / 65000, symbol: '₽', decimals: 2, locale: 'ru-RU' },
+            ar: { rate: 1 / 160000, symbol: '﷼', decimals: 2, locale: 'ar-SA' }
+        };
+
+        const productsData = [
+            { id: 1, emoji: '📱', priceIRT: 29800000, category: 'digital', badgeType: 'sale', fa: 'گوشی هوشمند', en: 'Smartphone', tr: 'Akıllı Telefon', az: 'Ağıllı Telefon', ru: 'Смартфон', ar: 'هاتف ذكي' },
+            { id: 2, emoji: '🎧', priceIRT: 2900000, category: 'digital', badgeType: 'new', fa: 'هدفون بی‌سیم', en: 'Wireless Headphones', tr: 'Kablosuz Kulaklık', az: 'Simsiz Qulaqlıq', ru: 'Беспроводные наушники', ar: 'سماعات لاسلكية' },
+            { id: 3, emoji: '⌚', priceIRT: 3300000, category: 'digital', badgeType: 'sale', fa: 'ساعت هوشمند', en: 'Smart Watch', tr: 'Akıllı Saat', az: 'Ağıllı Saat', ru: 'Умные часы', ar: 'ساعة ذكية' },
+            { id: 4, emoji: '👕', priceIRT: 1200000, category: 'clothing', badgeType: 'new', fa: 'هودی مردانه', en: "Men's Hoodie", tr: 'Erkek Kapüşonlu', az: 'Kişi Hudi', ru: 'Мужское худи', ar: 'هودي رجالي' },
+            { id: 5, emoji: '👔', priceIRT: 2500000, category: 'clothing', badgeType: 'new', fa: 'کت شلوار مردانه', en: "Men's Suit", tr: 'Erkek Takım', az: 'Kişi Kostyumu', ru: 'Мужской костюм', ar: 'بدلة رجالية' },
+            { id: 6, emoji: '🧥', priceIRT: 3200000, category: 'clothing', badgeType: 'sale', fa: 'پالتو مردانه', en: "Men's Coat", tr: 'Erkek Mont', az: 'Kişi Palto', ru: 'Мужское пальто', ar: 'معطف رجالي' },
+            { id: 7, emoji: '👕', priceIRT: 850000, category: 'clothing', badgeType: 'new', fa: 'پیراهن مردانه', en: "Men's Shirt", tr: 'Erkek Gömlek', az: 'Kişi Köynəyi', ru: 'Мужская рубашка', ar: 'قميص رجالي' },
+            { id: 8, emoji: '🧶', priceIRT: 1400000, category: 'clothing', badgeType: 'new', fa: 'پلیور مردانه', en: "Men's Pullover", tr: 'Erkek Kazak', az: 'Kişi Sviteri', ru: 'Мужской свитер', ar: 'سترة رجالية' },
+            { id: 9, emoji: '🕶️', priceIRT: 950000, category: 'clothing', badgeType: 'sale', fa: 'عینک مردانه', en: "Men's Glasses", tr: 'Erkek Gözlük', az: 'Kişi Eynəyi', ru: 'Мужские очки', ar: 'نظارات رجالية' },
+            { id: 10, emoji: '💍', priceIRT: 1800000, category: 'clothing', badgeType: 'new', fa: 'انگشتر مردانه', en: "Men's Ring", tr: 'Erkek Yüzük', az: 'Kişi Üzüyü', ru: 'Мужское кольцо', ar: 'خاتم رجالي' },
+            { id: 11, emoji: '⌚', priceIRT: 4500000, category: 'clothing', badgeType: 'sale', fa: 'ساعت مردانه', en: "Men's Watch", tr: 'Erkek Saat', az: 'Kişi Saatı', ru: 'Мужские часы', ar: 'ساعة رجالية' },
+            { id: 12, emoji: '💻', priceIRT: 45000000, category: 'digital', badgeType: 'sale', fa: 'لپ‌تاپ', en: 'Laptop', tr: 'Dizüstü', az: 'Noutbuk', ru: 'Ноутбук', ar: 'حاسوب محمول' }
+        ];
+
+        const placeholderCards = [
+            { emoji: '📱', fa: 'محصول جدید', en: 'New Product', tr: 'Yeni Ürün', az: 'Yeni Məhsul', ru: 'Новый товар', ar: 'منتج جديد' },
+            { emoji: '🎧', fa: 'به زودی', en: 'Coming Soon', tr: 'Yakında', az: 'Tezliklə', ru: 'Скоро', ar: 'قريباً' },
+            { emoji: '⌚', fa: 'به زودی', en: 'Coming Soon', tr: 'Yakında', az: 'Tezliklə', ru: 'Скоро', ar: 'قريباً' },
+            { emoji: '👕', fa: 'محصول جدید', en: 'New Product', tr: 'Yeni Ürün', az: 'Yeni Məhsul', ru: 'Новый товар', ar: 'منتج جديد' },
+            { emoji: '🧥', fa: 'به زودی', en: 'Coming Soon', tr: 'Yakında', az: 'Tezliklə', ru: 'Скоро', ar: 'قريباً' },
+            { emoji: '💻', fa: 'محصول جدید', en: 'New Product', tr: 'Yeni Ürün', az: 'Yeni Məhsul', ru: 'Новый товар', ar: 'منتج جديد' }
+        ];
+
+        const servicesData = [
+            { fa: '🌐 سایت فروشگاهی', en: '🌐 E-Commerce Website', tr: '🌐 E-Ticaret Sitesi', az: '🌐 Onlayn Mağaza', ru: '🌐 Интернет-магазин', ar: '🌐 موقع تجارة إلكترونية',
+              fFa: 'طراحی اختصاصی<br>سبد خرید و پرداخت<br>پنل مدیریت<br>سئو پایه',
+              fEn: 'Custom Design<br>Cart & Payment<br>Admin Panel<br>Basic SEO',
+              fTr: 'Özel Tasarım<br>Sepet & Ödeme<br>Yönetim Paneli<br>Temel SEO',
+              fAz: 'Xüsusi Dizayn<br>Səbət və Ödəniş<br>İdarə Paneli<br>Əsas SEO',
+              fRu: 'Индивидуальный дизайн<br>Корзина и оплата<br>Админ-панель<br>Базовое SEO',
+              fAr: 'تصميم مخصص<br>سلة التسوق والدفع<br>لوحة الإدارة<br>تحسين محركات البحث' },
+            { fa: '📰 سایت شرکتی', en: '📰 Corporate Website', tr: '📰 Kurumsal Site', az: '📰 Korporativ Sayt', ru: '📰 Корпоративный сайт', ar: '📰 موقع شركة',
+              fFa: 'طراحی مدرن<br>چندزبانه<br>فرم تماس<br>ریسپانسیو',
+              fEn: 'Modern Design<br>Multilingual<br>Contact Form<br>Responsive',
+              fTr: 'Modern Tasarım<br>Çok Dilli<br>İletişim Formu<br>Responsive',
+              fAz: 'Müasir Dizayn<br>Çoxdilli<br>Əlaqə Formu<br>Responsiv',
+              fRu: 'Современный дизайн<br>Многоязычность<br>Контактная форма<br>Адаптивность',
+              fAr: 'تصميم عصري<br>متعدد اللغات<br>نموذج اتصال<br>متجاوب' },
+            { fa: '🎨 لوگو و برندینگ', en: '🎨 Logo & Branding', tr: '🎨 Logo & Marka', az: '🎨 Loqo və Brendinq', ru: '🎨 Логотип и брендинг', ar: '🎨 الشعار والهوية',
+              fFa: 'طراحی لوگو<br>کیت برند<br>کارت ویزیت<br>فایل‌های نهایی',
+              fEn: 'Logo Design<br>Brand Kit<br>Business Card<br>Final Files',
+              fTr: 'Logo Tasarım<br>Marka Kiti<br>Kartvizit<br>Son Dosyalar',
+              fAz: 'Loqo Dizaynı<br>Brend Kiti<br>Vizit Kartı<br>Son Fayllar',
+              fRu: 'Дизайн логотипа<br>Бренд-кит<br>Визитная карточка<br>Итоговые файлы',
+              fAr: 'تصميم الشعار<br>حزمة العلامة التجارية<br>بطاقة عمل<br>الملفات النهائية' }
+        ];
+
+        const reviewsData = [
+            { stars: '★★★★★', fa: 'کیفیت عالی و ارسال سریع. پشتیبانی واتساپ هم فوق‌العاده پاسخگو بود.', en: 'Great quality and fast delivery. WhatsApp support was very responsive.', tr: 'Harika kalite ve hızlı teslimat. WhatsApp desteği çok hızlıydı.', az: 'Əla keyfiyyət və sürətli çatdırılma. WhatsApp dəstəyi çox operativ idi.', ru: 'Отличное качество и быстрая доставка. Поддержка в WhatsApp очень отзывчивая.', ar: 'جودة ممتازة وتوصيل سريع. دعم واتساب كان سريع الاستجابة جداً.', nameFa: '- علی رضایی', nameEn: '- Ali Rezaei', nameTr: '- Ali Rızai', nameAz: '- Əli Rzai', nameRu: '- Али Резаи', nameAr: '- علي رضائي' },
+            { stars: '★★★★★', fa: 'سایت فروشگاهی که برام طراحی کردن دقیقاً مطابق سلیقه‌ام بود. ممنون!', en: 'The e-commerce site they designed was exactly what I wanted. Thanks!', tr: 'Tasarladıkları e-ticaret sitesi tam istediğim gibiydi. Teşekkürler!', az: 'Dizayn etdikləri onlayn mağaza tam istədiyim kimi idi. Təşəkkürlər!', ru: 'Интернет-магазин, который они разработали, был именно таким, как я хотел. Спасибо!', ar: 'الموقع التجاري الذي صمموه كان بالضبط ما أردته. شكراً!', nameFa: '- مریم احمدی', nameEn: '- Maryam Ahmadi', nameTr: '- Meryem Ahmedi', nameAz: '- Məryəm Əhmədi', nameRu: '- Марьям Ахмади', nameAr: '- مريم أحمدي' },
+            { stars: '★★★★☆', fa: 'قیمت‌ها منصفانه و پرداخت ریالی خیلی راحت بود.', en: 'Fair prices and the Iranian Rial payment was very easy.', tr: 'Fiyatlar uygun ve İran Riyali ödemesi çok kolaydı.', az: 'Qiymətlər ədalətli və İran Rialı ödənişi çox rahat idi.', ru: 'Справедливые цены, а оплата в иранских риалах была очень удобной.', ar: 'الأسعار عادلة والدفع بالريال الإيراني كان سهلاً جداً.', nameFa: '- حسین کریمی', nameEn: '- Hossein Karimi', nameTr: '- Hüseyin Kerimi', nameAz: '- Hüseyn Kərimi', nameRu: '- Хоссейн Карими', nameAr: '- حسين كريمي' }
+        ];
+
+        const translations = {
+            fa: {
+                menuDigital: "📱 کالای دیجیتال", menuInternet: "💻 خدمات اینترنتی", menuPortfolio: "🖼️ نمونه‌کار و پروژه‌ها", menuAI: "🤖 هوش مصنوعی", menuWeb: "🌐 طراحی سایت",
+                webPersonal: "سایت شخصی", webCorporate: "سایت شرکتی", webShop: "سایت فروشگاهی", webEdu: "سایت آموزشی", webCustom: "سایت با طرح دلخواه کاربر",
+                wa: "واتساپ", bale: "بله", rubika: "روبیکا", tg: "تلگرام", ig: "اینستاگرام (به زودی)", call: "تماس", email: "ایمیل",
+                mobile: "موبایل", laptop: "لپ‌تاپ", headphone: "هدفون", watch: "ساعت هوشمند",
+                productsTitle: "محصولات ویژه", servicesTitle: "خدمات طراحی سایت و هوش مصنوعی", reviewsTitle: "نظرات مشتریان",
+                cartTitle: "سبد خرید", customerTitle: "ورود ـ عضویت", checkout: "ثبت سفارش", myOrders: "مشاهده سفارش‌های من",
+                searchPlaceholder: "جستجوی محصول...", filterAll: "همه", filterDigital: "دیجیتال", filterClothing: "پوشاک",
+                lblName: "نام و نام خانوادگی", lblPhone: "شماره تماس", lblPay: "روش پرداخت",
+                optPay1: "💳 پرداخت اینترنتی ریالی (زرین‌پال)", optPay2: "🏦 کارت به کارت بانکی ایران", optPay3: "🌍 پرداخت بین‌المللی (هماهنگی در واتساپ)",
+                lblAddress: "آدرس / توضیحات", btnSubmitOrder: "تایید و ثبت سفارش", lblLogin: "شماره تماس خود را وارد کنید:",
+                ftAboutTitle: "درباره NexoraT", ftAboutText: "فروشگاه آنلاین کالای دیجیتال، پوشاک و خدمات طراحی سایت، هوش مصنوعی، صادرات و واردات با پشتیبانی چندزبانه و پرداخت ریالی.",
+                ftLinksTitle: "دسترسی سریع", ftCart: "سبد خرید", ftSupport: "پشتیبانی واتساپ", ftContactTitle: "تماس با ما",
+                ftEmail: "shahituraltcaz1258@gmail.com", ftLoc: "📍 ایران - پرداخت ریالی فعال", ftBottom: "© 2026 NexoraT - تمامی حقوق محفوظ است.",
+                calTitle: "📅 تاریخ امروز", calShamsi: "شمسی:", calMiladi: "میلادی:", addToCartTxt: "افزودن به سبد",
+                emptyProducts: "محصولی یافت نشد", loadingProducts: "در حال بارگذاری محصولات..."
+            },
+            en: {
+                menuDigital: "📱 Digital Goods", menuInternet: "💻 Internet Services", menuPortfolio: "🖼️ Portfolio & Projects", menuAI: "🤖 Artificial Intelligence", menuWeb: "🌐 Website Design",
+                webPersonal: "Personal Website", webCorporate: "Corporate Website", webShop: "E-Commerce Website", webEdu: "Educational Website", webCustom: "Custom-designed Website",
+                wa: "WhatsApp", bale: "Bale", rubika: "Rubika", tg: "Telegram", ig: "Instagram (Soon)", call: "Call", email: "Email",
+                mobile: "Mobile", laptop: "Laptop", headphone: "Headphones", watch: "Smart Watch",
+                productsTitle: "Featured Products", servicesTitle: "Web Design & AI Services", reviewsTitle: "Customer Reviews",
+                cartTitle: "Shopping Cart", customerTitle: "Login / Register", checkout: "Place Order", myOrders: "Show My Orders",
+                searchPlaceholder: "Search products...", filterAll: "All", filterDigital: "Digital", filterClothing: "Clothing",
+                lblName: "Full Name", lblPhone: "Phone Number", lblPay: "Payment Method",
+                optPay1: "💳 Online Rial Payment (ZarinPal)", optPay2: "🏦 Iranian Bank Card Transfer", optPay3: "🌍 International Payment (WhatsApp)",
+                lblAddress: "Address / Notes", btnSubmitOrder: "Confirm & Place Order", lblLogin: "Enter your phone number:",
+                ftAboutTitle: "About NexoraT", ftAboutText: "Online store for digital goods, clothing, web design, AI, export & import services with multilingual support and Rial payment.",
+                ftLinksTitle: "Quick Access", ftCart: "Shopping Cart", ftSupport: "WhatsApp Support", ftContactTitle: "Contact Us",
+                ftEmail: "shahituraltcaz1258@gmail.com", ftLoc: "📍 Iran - Rial Payment Active", ftBottom: "© 2026 NexoraT - All rights reserved.",
+                calTitle: "📅 Today's Date", calShamsi: "Shamsi:", calMiladi: "Gregorian:", addToCartTxt: "Add to Cart",
+                emptyProducts: "No products found", loadingProducts: "Loading products..."
+            },
+            tr: {
+                menuDigital: "📱 Dijital Ürünler", menuInternet: "💻 İnternet Hizmetleri", menuPortfolio: "🖼️ Portföy & Projeler", menuAI: "🤖 Yapay Zeka", menuWeb: "🌐 Web Tasarım",
+                webPersonal: "Kişisel Web Sitesi", webCorporate: "Kurumsal Web Sitesi", webShop: "E-Ticaret Sitesi", webEdu: "Eğitim Sitesi", webCustom: "Kullanıcının istediği tasarıma sahip site",
+                wa: "WhatsApp", bale: "Bale", rubika: "Rubika", tg: "Telegram", ig: "Instagram (Yakında)", call: "Ara", email: "E-posta",
+                mobile: "Mobil", laptop: "Dizüstü", headphone: "Kulaklık", watch: "Akıllı Saat",
+                productsTitle: "Öne Çıkan Ürünler", servicesTitle: "Web Tasarım & Yapay Zeka Hizmetleri", reviewsTitle: "Müşteri Yorumları",
+                cartTitle: "Sepet", customerTitle: "Giriş / Kayıt", checkout: "Sipariş Ver", myOrders: "Siparişlerimi Gör",
+                searchPlaceholder: "Ürün ara...", filterAll: "Tümü", filterDigital: "Dijital", filterClothing: "Giyim",
+                lblName: "Ad Soyad", lblPhone: "Telefon Numarası", lblPay: "Ödeme Yöntemi",
+                optPay1: "💳 Online Riyal Ödeme (ZarinPal)", optPay2: "🏦 İran Banka Kartı Transferi", optPay3: "🌍 Uluslararası Ödeme (WhatsApp)",
+                lblAddress: "Adres / Notlar", btnSubmitOrder: "Onayla ve Sipariş Ver", lblLogin: "Telefon numaranızı girin:",
+                ftAboutTitle: "NexoraT Hakkında", ftAboutText: "Dijital ürünler, giyim, web tasarım, yapay zeka, ihracat ve ithalat hizmetleri sunan çok dilli online mağaza.",
+                ftLinksTitle: "Hızlı Erişim", ftCart: "Sepet", ftSupport: "WhatsApp Desteği", ftContactTitle: "Bize Ulaşın",
+                ftEmail: "shahituraltcaz1258@gmail.com", ftLoc: "📍 İran - Riyal Ödeme Aktif", ftBottom: "© 2026 NexoraT - Tüm hakları saklıdır.",
+                calTitle: "📅 Bugünün Tarihi", calShamsi: "Şemsi:", calMiladi: "Miladi:", addToCartTxt: "Sepete Ekle",
+                emptyProducts: "Ürün bulunamadı", loadingProducts: "Ürünler yükleniyor..."
+            },
+            az: {
+                menuDigital: "📱 Rəqəmsal Məhsullar", menuInternet: "💻 İnternet Xidmətləri", menuPortfolio: "🖼️ Portfolio və Layihələr", menuAI: "🤖 Süni İntellekt", menuWeb: "🌐 Veb Dizayn",
+                webPersonal: "Şəxsi Sayt", webCorporate: "Korporativ Sayt", webShop: "Onlayn Mağaza", webEdu: "Təhsil Saytı", webCustom: "İstifadəçinin istədiyi dizaynda sayt",
+                wa: "WhatsApp", bale: "Bale", rubika: "Rubika", tg: "Telegram", ig: "Instagram (Tezliklə)", call: "Zəng", email: "E-poçt",
+                mobile: "Mobil", laptop: "Noutbuk", headphone: "Qulaqlıq", watch: "Ağıllı Saat",
+                productsTitle: "Seçilmiş Məhsullar", servicesTitle: "Veb Dizayn və Süni İntellekt Xidmətləri", reviewsTitle: "Müştəri Rəyləri",
+                cartTitle: "Səbət", customerTitle: "Giriş / Qeydiyyat", checkout: "Sifariş et", myOrders: "Sifarişlərimi göstər",
+                searchPlaceholder: "Məhsul axtar...", filterAll: "Hamısı", filterDigital: "Rəqəmsal", filterClothing: "Geyim",
+                lblName: "Ad və Soyad", lblPhone: "Telefon Nömrəsi", lblPay: "Ödəniş Metodu",
+                optPay1: "💳 Onlayn Rial Ödənişi (ZarinPal)", optPay2: "🏦 İran Bank Kartı Köçürməsi", optPay3: "🌍 Beynəlxalq Ödəniş (WhatsApp)",
+                lblAddress: "Ünvan / Qeydlər", btnSubmitOrder: "Təsdiqlə və Sifariş Ver", lblLogin: "Telefon nömrənizi daxil edin:",
+                ftAboutTitle: "NexoraT Haqqında", ftAboutText: "Rəqəmsal məhsullar, geyim, veb dizayn, süni intellekt, ixrac və idxal xidmətləri təqdim edən çoxdilli onlayn mağaza.",
+                ftLinksTitle: "Sürətli Giriş", ftCart: "Səbət", ftSupport: "WhatsApp Dəstəyi", ftContactTitle: "Bizimlə Əlaqə",
+                ftEmail: "shahituraltcaz1258@gmail.com", ftLoc: "📍 İran - Rial Ödənişi Aktivdir", ftBottom: "© 2026 NexoraT - Bütün hüquqlar qorunur.",
+                calTitle: "📅 Bugünkü Tarix", calShamsi: "Şəmsi:", calMiladi: "Miladi:", addToCartTxt: "Səbətə Əlavə Et",
+                emptyProducts: "Məhsul tapılmadı", loadingProducts: "Məhsullar yüklənir..."
+            },
+            ru: {
+                menuDigital: "📱 Цифровые товары", menuInternet: "💻 Интернет-услуги", menuPortfolio: "🖼️ Портфолио и проекты", menuAI: "🤖 Искусственный интеллект", menuWeb: "🌐 Веб-дизайн",
+                webPersonal: "Личный сайт", webCorporate: "Корпоративный сайт", webShop: "Интернет-магазин", webEdu: "Образовательный сайт", webCustom: "Сайт по индивидуальному дизайну",
+                wa: "WhatsApp", bale: "Bale", rubika: "Rubika", tg: "Telegram", ig: "Instagram (Скоро)", call: "Звонок", email: "Эл. почта",
+                mobile: "Мобильные", laptop: "Ноутбуки", headphone: "Наушники", watch: "Умные часы",
+                productsTitle: "Избранные товары", servicesTitle: "Услуги веб-дизайна и ИИ", reviewsTitle: "Отзывы клиентов",
+                cartTitle: "Корзина", customerTitle: "Вход / Регистрация", checkout: "Оформить заказ", myOrders: "Мои заказы",
+                searchPlaceholder: "Поиск товаров...", filterAll: "Все", filterDigital: "Цифровые", filterClothing: "Одежда",
+                lblName: "ФИО", lblPhone: "Номер телефона", lblPay: "Способ оплаты",
+                optPay1: "💳 Онлайн-оплата в риалах (ZarinPal)", optPay2: "🏦 Банковский перевод в Иране", optPay3: "🌍 Международная оплата (WhatsApp)",
+                lblAddress: "Адрес / Примечания", btnSubmitOrder: "Подтвердить и оформить", lblLogin: "Введите номер телефона:",
+                ftAboutTitle: "О NexoraT", ftAboutText: "Интернет-магазин цифровых товаров, одежды, веб-дизайна, ИИ, экспортно-импортных услуг с многоязычной поддержкой и оплатой в риалах.",
+                ftLinksTitle: "Быстрый доступ", ftCart: "Корзина", ftSupport: "Поддержка WhatsApp", ftContactTitle: "Связаться с нами",
+                ftEmail: "shahituraltcaz1258@gmail.com", ftLoc: "📍 Иран - Оплата в риалах активна", ftBottom: "© 2026 NexoraT - Все права защищены.",
+                calTitle: "📅 Сегодняшняя дата", calShamsi: "Шамси:", calMiladi: "Григорианский:", addToCartTxt: "В корзину",
+                emptyProducts: "Товары не найдены", loadingProducts: "Загрузка товаров..."
+            },
+            ar: {
+                menuDigital: "📱 السلع الرقمية", menuInternet: "💻 خدمات الإنترنت", menuPortfolio: "🖼️ الأعمال والمشاريع", menuAI: "🤖 الذكاء الاصطناعي", menuWeb: "🌐 تصميم المواقع",
+                webPersonal: "موقع شخصي", webCorporate: "موقع شركة", webShop: "موقع تجارة إلكترونية", webEdu: "موقع تعليمي", webCustom: "موقع بتصميم حسب رغبة العميل",
+                wa: "واتساب", bale: "بله", rubika: "روبيكا", tg: "تلغرام", ig: "إنستغرام (قريباً)", call: "اتصال", email: "البريد",
+                mobile: "الهواتف", laptop: "الحواسيب المحمولة", headphone: "السماعات", watch: "الساعات الذكية",
+                productsTitle: "منتجات مميزة", servicesTitle: "خدمات تصميم المواقع والذكاء الاصطناعي", reviewsTitle: "آراء العملاء",
+                cartTitle: "سلة التسوق", customerTitle: "دخول / تسجيل", checkout: "إتمام الطلب", myOrders: "عرض طلباتي",
+                searchPlaceholder: "ابحث عن منتج...", filterAll: "الكل", filterDigital: "رقمي", filterClothing: "ملابس",
+                lblName: "الاسم الكامل", lblPhone: "رقم الهاتف", lblPay: "طريقة الدفع",
+                optPay1: "💳 الدفع الإلكتروني بالريال (زرين بال)", optPay2: "🏦 تحويل بطاقة بنكية إيرانية", optPay3: "🌍 الدفع الدولي (واتساب)",
+                lblAddress: "العنوان / ملاحظات", btnSubmitOrder: "تأكيد وإتمام الطلب", lblLogin: "أدخل رقم هاتفك:",
+                ftAboutTitle: "حول NexoraT", ftAboutText: "متجر إلكتروني للسلع الرقمية والملابس وتصميم المواقع والذكاء الاصطناعي وخدمات التصدير والاستيراد مع دعم متعدد اللغات والدفع بالريال.",
+                ftLinksTitle: "وصول سريع", ftCart: "سلة التسوق", ftSupport: "دعم واتساب", ftContactTitle: "اتصل بنا",
+                ftEmail: "shahituraltcaz1258@gmail.com", ftLoc: "📍 إيران - الدفع بالريال نشط", ftBottom: "© 2026 NexoraT - جميع الحقوق محفوظة.",
+                calTitle: "📅 تاريخ اليوم", calShamsi: "الشمسي:", calMiladi: "الميلادي:", addToCartTxt: "أضف إلى السلة",
+                emptyProducts: "لا توجد منتجات", loadingProducts: "جاري تحميل المنتجات..."
+            }
+        };
+
+        const AUTH_STORAGE_KEY = 'nexorat_auth_session';
+        let authMode = 'register';
+        let portalTab = 'details';
+        let cachedMemberOrders = [];
+
+        function getHeaders(accessToken) {
+            return {
+                'apikey': SUPABASE_KEY,
+                'Authorization': 'Bearer ' + (accessToken || SUPABASE_KEY),
+                'Content-Type': 'application/json'
+            };
+        }
+
+        function saveSession(session) {
+            try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session)); } catch (e) {}
+        }
+
+        function getSession() {
+            try { return JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null'); }
+            catch (e) { return null; }
+        }
+
+        function autofillCustomerFields(user) {
+            const savedProfile = JSON.parse(localStorage.getItem('nexorat_user') || '{}');
+            const fullName = [
+                user?.user_metadata?.first_name || savedProfile.firstName || '',
+                user?.user_metadata?.last_name || savedProfile.lastName || ''
+            ].join(' ').trim();
+            const phone = user?.user_metadata?.phone || savedProfile.phone || '';
+            const n = document.getElementById('customerName');
+            const p = document.getElementById('customerPhone');
+            const lp = document.getElementById('loginPhone');
+            const wp = document.getElementById('wf-phone');
+            if (n && fullName && !n.value) n.value = fullName;
+            if (p && phone && !p.value) p.value = phone;
+            if (lp && phone && !lp.value) lp.value = phone;
+            if (wp && phone && !wp.value) wp.value = phone;
+        }
+
+        function formatAuthError(data) {
+            const code = data && (data.error_code || data.code || '');
+            if (code === 'email_not_confirmed') return 'ایمیل شما هنوز تایید نشده است. صندوق ایمیل (و پوشه Spam) را بررسی کنید.';
+            if (code === 'invalid_credentials') return 'ایمیل یا رمز عبور اشتباه است.';
+            if (code === 'weak_password') return 'رمز عبور ضعیف است (حداقل ۶ کاراکتر وارد کنید).';
+            return (data && (data.msg || data.message || data.error_description)) || 'خطا در احراز هویت';
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const isReg = mode === 'register';
+            document.getElementById('registerFields').style.display = isReg ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').innerText = isReg ? '✅ عضویت' : '🔐 ورود به حساب';
+            document.getElementById('tabRegisterBtn').className = isReg ? 'btn' : 'btn-secondary';
+            document.getElementById('tabLoginBtn').className = isReg ? 'btn-secondary' : 'btn';
+        }
+
+        function openAuthModal() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) mobileMenu.classList.remove('open');
+            const session = getSession();
+            if (session && session.access_token && session.user) {
+                openMemberPortal(session.user);
+                return;
+            }
+            switchAuthMode('register');
+            document.getElementById('authModal').classList.add('open');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('open');
+        }
+
+        function openMemberPortal(user, overridePhone) {
+            autofillCustomerFields(user);
+            const savedProfile = JSON.parse(localStorage.getItem('nexorat_user') || '{}');
+            const fullName = [
+                user?.user_metadata?.first_name || savedProfile.firstName || '',
+                user?.user_metadata?.last_name || savedProfile.lastName || ''
+            ].join(' ').trim() || 'حساب مشتری';
+            const phone = overridePhone || user?.user_metadata?.phone || savedProfile.phone || '-';
+
+            document.getElementById('portalMemberName').innerText = '👤 ' + fullName;
+            document.getElementById('portalMemberMeta').innerText = `${user?.email || savedProfile.email || ''} | ${phone}`;
+            document.getElementById('memberPortalModal').classList.add('open');
+            switchPortalTab('details');
+            loadMemberOrders(phone);
+        }
+
+        function closeMemberPortal() {
+            document.getElementById('memberPortalModal').classList.remove('open');
+        }
+
+        function switchPortalTab(tab) {
+            portalTab = tab;
+            document.getElementById('tabOrderDetailsBtn').className = tab === 'details' ? 'btn' : 'btn-secondary';
+            document.getElementById('tabOrderTrackingBtn').className = tab === 'tracking' ? 'btn' : 'btn-secondary';
+            renderPortalOrders();
+        }
+
+        async function refreshPortalOrders() {
+            const session = getSession();
+            const phone = session?.user?.user_metadata?.phone || document.getElementById('loginPhone')?.value || '';
+            await loadMemberOrders(phone);
+            showToast('سفارش‌ها بروزرسانی شد', 'success');
+        }
+
+        async function loadMemberOrders(phone) {
+            const container = document.getElementById('portalOrdersContainer');
+            container.innerHTML = '<p style="opacity:0.7;">در حال دریافت سفارش‌ها...</p>';
+            const session = getSession();
+            const accountPhone = phone || session?.user?.user_metadata?.phone || '';
+            try {
+                cachedMemberOrders = await fetchOrdersForPhone(accountPhone, session?.access_token, session?.user?.id);
+            } catch (e) {
+                console.error('Member orders fetch error:', e);
+                cachedMemberOrders = [];
+            }
+            renderPortalOrders();
+        }
+
+        function toggleOrderDetailsCard(index) {
+            const el = document.getElementById('orderDetailBox_' + index);
+            if (!el) return;
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function renderPortalOrders() {
+            const container = document.getElementById('portalOrdersContainer');
+            if (!container) return;
+
+            if (!cachedMemberOrders || cachedMemberOrders.length === 0) {
+                container.innerHTML = '<p style="opacity:0.7;">سفارشی برای این حساب ثبت نشده است.</p>';
+                return;
+            }
+
+            container.innerHTML = cachedMemberOrders.map((o, idx) => {
+                const type = getOrderType(o);
+                const typeLabel = type === 'service' ? '🌐 سفارش خدمات اینترنتی' : '🛒 سفارش کالای دیجیتال';
+                const items = Array.isArray(o.items) ? o.items : [];
+                const itemsHtml = items.length
+                    ? items.map(i => `<div>• ${i.name || 'آیتم'} × ${i.qty || 1}</div>`).join('')
+                    : '<div>• ثبت‌شده در سیستم</div>';
+
+                if (portalTab === 'tracking') {
+                    return `
+                        <div class="order-card">
+                            <div><strong>کد پیگیری:</strong> ${o.tracking_code || '-'}</div>
+                            <div><strong>نوع سفارش:</strong> ${typeLabel}</div>
+                            <div style="margin-top:6px;">${renderStatusSteps(o)}</div>
+                        </div>`;
+                }
+
+                return `
+                    <div class="order-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <div><strong>کد پیگیری:</strong> ${o.tracking_code || '-'}</div>
+                            <span class="order-status ${o.paid ? 'paid' : ''}">${o.paid ? '✅ پرداخت‌شده' : (o.status || 'در انتظار')}</span>
+                        </div>
+                        <div style="margin-top:6px;"><strong>نوع سفارش:</strong> ${typeLabel}</div>
+                        <div><strong>مبلغ کل:</strong> <span style="color:var(--gold);font-weight:bold;">${formatPrice(o.total || 0)}</span></div>
+                        <button type="button" class="btn-secondary" style="margin-top:8px;" onclick="toggleOrderDetailsCard(${idx})">جزئیات سفارش مشتری</button>
+                        <div class="order-detail-box" id="orderDetailBox_${idx}" style="display:none;">
+                            <div><strong>نام:</strong> ${o.name || '-'}</div>
+                            <div><strong>شماره تماس:</strong> ${o.phone || '-'}</div>
+                            <div><strong>آدرس / توضیحات:</strong> ${o.address || '-'}</div>
+                            <div style="margin-top:6px;"><strong>اقلام / درخواست:</strong>${itemsHtml}</div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function logoutCustomer() {
+            const session = getSession();
+            if (session && session.access_token) {
+                try {
+                    await fetch(SUPABASE_URL + '/auth/v1/logout', {
+                        method: 'POST',
+                        headers: getHeaders(session.access_token)
+                    });
+                } catch (e) {}
+            }
+            localStorage.removeItem(AUTH_STORAGE_KEY);
+            localStorage.removeItem('nexorat_user');
+            closeMemberPortal();
+            closeDrawer('customerDrawer');
+            showToast('از حساب خارج شدید', 'success');
+            switchAuthMode('login');
+            document.getElementById('authModal').classList.add('open');
+        }
+
+        async function upsertProfile(session, meta) {
+            if (!session || !session.access_token || !session.user || !session.user.id) return;
+            const payload = {
+                id: session.user.id,
+                first_name: meta.first_name || '',
+                last_name: meta.last_name || '',
+                phone: meta.phone || '',
+                email: session.user.email || ''
+            };
+            try {
+                await fetch(SUPABASE_URL + '/rest/v1/profiles?on_conflict=id', {
+                    method: 'POST',
+                    headers: { ...getHeaders(session.access_token), 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {}
+        }
+
+        function renderAccountHeader(user) {
+            const container = document.getElementById('myOrders');
+            const phoneInput = document.getElementById('loginPhone');
+            const phone = (user && user.user_metadata && user.user_metadata.phone) || (phoneInput && phoneInput.value) || '';
+            if (phoneInput && phone) phoneInput.value = phone;
+
+            const boxId = 'nexoratAccountBar';
+            let bar = document.getElementById(boxId);
+            if (!bar && container && container.parentElement) {
+                bar = document.createElement('div');
+                bar.id = boxId;
+                bar.style.cssText = 'border:1px solid var(--gold);border-radius:10px;padding:10px;margin-bottom:12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;';
+                container.parentElement.insertBefore(bar, container);
+            }
+            if (bar && user) {
+                bar.innerHTML = `
+                    <div>
+                        <div><strong>حساب:</strong> ${user.email || ''}</div>
+                        <div style="opacity:.8;">شماره: ${phone || '-'}</div>
+                    </div>
+                    <button type="button" class="close-btn" onclick="logoutCustomer()">خروج</button>
+                `;
+            }
+        }
+
+        async function submitRealAuth() {
+            if (location.protocol === 'file:' || location.protocol === 'content:') {
+                showToast('فایل را روی هاست یا سرور HTTPS باز کنید؛ در حالت content:// احراز هویت ممکن است خطا بدهد.', 'error');
+            }
+
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const firstName = document.getElementById('regFirstName').value.trim();
+            const lastName = document.getElementById('regLastName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+
+            if (!email || !password || password.length < 6) {
+                showToast('ایمیل و رمز عبور (حداقل ۶ کاراکتر) الزامی است.', 'error');
+                return;
+            }
+            if (authMode === 'register' && (!firstName || !lastName || !/^09\d{9}$/.test(phone))) {
+                showToast('نام، نام خانوادگی و شماره همراه معتبر (09xxxxxxxxx) را وارد کنید.', 'error');
+                return;
+            }
+
+            const endpoint = authMode === 'register' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password';
+            const body = authMode === 'register'
+                ? { email, password, data: { first_name: firstName, last_name: lastName, phone } }
+                : { email, password };
+
+            try {
+                const res = await fetch(SUPABASE_URL + endpoint, {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showToast(formatAuthError(data), 'error');
+                    return;
+                }
+
+                const session = data.session || (data.access_token ? data : null);
+                if (authMode === 'register' && (!session || !session.access_token)) {
+                    localStorage.setItem('nexorat_user', JSON.stringify({
+                        firstName, lastName, phone, email
+                    }));
+                    showToast('عضویت انجام شد؛ ایمیل تایید را بررسی کنید و سپس وارد شوید ✅', 'success');
+                    switchAuthMode('login');
+                    return;
+                }
+
+                if (!session || !session.user) {
+                    showToast('پاسخ نامعتبر از سرور احراز هویت دریافت شد.', 'error');
+                    return;
+                }
+
+                saveSession(session);
+                const resolvedPhone = session.user?.user_metadata?.phone || phone;
+                localStorage.setItem('nexorat_user', JSON.stringify({
+                    firstName: session.user?.user_metadata?.first_name || firstName,
+                    lastName: session.user?.user_metadata?.last_name || lastName,
+                    phone: resolvedPhone,
+                    email: session.user?.email || email
+                }));
+
+                await upsertProfile(session, {
+                    first_name: session.user?.user_metadata?.first_name || firstName,
+                    last_name: session.user?.user_metadata?.last_name || lastName,
+                    phone: resolvedPhone
+                });
+
+                closeAuthModal();
+                showToast('ورود موفق بود ✅', 'success');
+                openMemberPortal(session.user, resolvedPhone);
+            } catch (e) {
+                showToast('ارتباط با سرور برقرار نشد. اینترنت یا CORS را بررسی کنید.', 'error');
+            }
+        }
+
+        function renderOrdersList(container, myOrders) {
+            if (!myOrders || myOrders.length === 0) {
+                container.innerHTML = '<p style="opacity:0.7;">سفارشی برای این حساب ثبت نشده است.</p>';
+                return;
+            }
+            container.innerHTML = myOrders.map(o => {
+                const type = getOrderType(o);
+                const typeLabel = type === 'service' ? '🌐 سفارش خدمات اینترنتی' : '🛒 سفارش کالا';
+                const itemsHtml = (o.items || []).map(i => `<div style="font-size:12px;opacity:.85;margin:2px 0;">• ${i.name} × ${i.qty}</div>`).join('');
+                return `
+                    <div class="order-card">
+                        <div><strong>کد پیگیری:</strong> ${o.tracking_code}</div>
+                        <div><strong>نوع سفارش:</strong> ${typeLabel}</div>
+                        <div><strong>وضعیت:</strong> <span class="order-status ${o.paid ? 'paid' : ''}">${o.paid ? '✅ پرداخت‌شده' : (o.status || 'در انتظار')}</span></div>
+                        <div><strong>مبلغ کل:</strong> <span style="color:var(--gold);font-weight:bold;">${formatPrice(o.total || 0)}</span></div>
+                        <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);">${itemsHtml}</div>
+                        <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);">${renderStatusSteps(o)}</div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function showMyOrders() {
+            const session = getSession();
+            const phoneInput = document.getElementById('loginPhone');
+            const container = document.getElementById('myOrders');
+            if (!container) return;
+
+            const phone = (phoneInput && phoneInput.value.trim()) || session?.user?.user_metadata?.phone || '';
+            if (session && session.access_token) {
+                renderAccountHeader(session.user);
+                try {
+                    const myOrders = await fetchOrdersForPhone(phone, session.access_token, session.user?.id);
+                    renderOrdersList(container, myOrders);
+                    return;
+                } catch (e) {
+                    console.warn('Authenticated order lookup failed:', e);
+                }
+            }
+
+            if (!phone) {
+                container.innerHTML = '<p style="opacity:0.7;">لطفاً شماره تماس را وارد کنید یا وارد حساب شوید.</p>';
+                return;
+            }
+            try {
+                const myOrders = await fetchOrdersForPhone(phone);
+                renderOrdersList(container, myOrders);
+            } catch (e) {
+                container.innerHTML = '<p style="opacity:0.7;">خطا در دریافت سفارش‌ها.</p>';
+            }
+        }
+
+        function showToast(msg, type = '') {
+            const container = document.getElementById('toastContainer');
+            const div = document.createElement('div');
+            div.className = 'toast ' + type;
+            div.innerText = msg;
+            container.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function showAI(name) {
+            const msg = { fa: `🤖 درخواست مشاوره برای ${name}\nلطفاً نوع اشتراک یا نیاز خود را بفرمایید.`, en: `🤖 Consultation request for ${name}\nPlease let us know your needs.`, tr: `🤖 ${name} için danışmanlık talebi`, az: `🤖 ${name} üçün məsləhət sorğusu`, ru: `🤖 Запрос консультации по ${name}`, ar: `🤖 طلب استشارة لـ ${name}` };
+            window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg[currentLang] || msg.fa)}`, '_blank');
+            showToast(`درخواست مشاوره ${name} ارسال شد`, 'success');
+        }
+
+        let rotatingBtnInterval = null;
+        let rotatingPlatformIndex = 0;
+        const webPlatforms = [
+            { key: 'wa', label: { fa: 'ارسال درخواست به واتساپ', en: 'Send via WhatsApp', tr: 'WhatsApp ile gönder', az: 'WhatsApp ilə göndər', ru: 'Отправить через WhatsApp', ar: 'إرسال عبر واتساب' } },
+            { key: 'tg', label: { fa: 'ارسال درخواست به تلگرام', en: 'Send via Telegram', tr: 'Telegram ile gönder', az: 'Telegram ilə göndər', ru: 'Отправить через Telegram', ar: 'إرسال عبر تلغرام' } },
+            { key: 'rubika', label: { fa: 'ارسال درخواست به روبیکا', en: 'Send via Rubika', tr: 'Rubika ile gönder', az: 'Rubika ilə göndər', ru: 'Отправить через Rubika', ar: 'إرسال عبر روبيكا' } },
+            { key: 'bale', label: { fa: 'ارسال درخواست به بله', en: 'Send via Bale', tr: 'Bale ile gönder', az: 'Bale ilə göndər', ru: 'Отправить через Bale', ar: 'إرسال عبر بله' } }
+        ];
+
+        function updateRotatingSubmitBtn() {
+            const btn = document.getElementById('wf-submit-btn');
+            if (!btn) return;
+            const p = webPlatforms[rotatingPlatformIndex % webPlatforms.length];
+            btn.className = 'btn rotating-btn ' + p.key;
+            btn.innerText = p.label[currentLang] || p.label.fa;
+            rotatingPlatformIndex++;
+        }
+
+        const webCategoryContent = {
+            personal: {
+                title:{fa:'سایت شخصی',en:'Personal Website',tr:'Kişisel Web Sitesi',az:'Şəxsi Veb Sayt',ru:'Личный сайт',ar:'موقع شخصي'},
+                intro:{fa:'نمونه خدمات و بسته‌های طراحی سایت شخصی را مشاهده کنید.',en:'Explore personal website design services and packages.',tr:'Kişisel web sitesi tasarım hizmetlerini ve paketlerini inceleyin.',az:'Şəxsi veb sayt dizayn xidmətləri və paketləri ilə tanış olun.',ru:'Ознакомьтесь с услугами и пакетами разработки личного сайта.',ar:'تعرّف على خدمات وباقات تصميم المواقع الشخصية.'},
+                features:{fa:['طراحی اختصاصی و واکنش‌گرا','معرفی رزومه و مهارت‌ها','گالری تصاویر و نمونه‌کار','فرم تماس و راه‌های ارتباطی'],en:['Custom responsive design','Profile, CV and skills','Gallery and portfolio','Contact form and links'],tr:['Özel ve duyarlı tasarım','Profil, CV ve beceriler','Galeri ve portföy','İletişim formu ve bağlantılar'],az:['Fərdi və uyğunlaşan dizayn','Profil, CV və bacarıqlar','Qalereya və portfolio','Əlaqə formu və keçidlər'],ru:['Индивидуальный адаптивный дизайн','Профиль, резюме и навыки','Галерея и портфолио','Форма обратной связи'],ar:['تصميم مخصص ومتجاوب','الملف الشخصي والسيرة الذاتية','معرض الصور والأعمال','نموذج الاتصال والروابط']}
+            },
+            corporate: {
+                title:{fa:'سایت شرکتی',en:'Corporate Website',tr:'Kurumsal Web Sitesi',az:'Korporativ Veb Sayt',ru:'Корпоративный сайт',ar:'موقع شركة'},
+                intro:{fa:'راهکارهای معرفی شرکت، خدمات و ارتباط با مشتریان.',en:'Present your company, services and customer contact channels.',tr:'Şirketinizi, hizmetlerinizi ve iletişim kanallarınızı tanıtın.',az:'Şirkətinizi, xidmətlərinizi və əlaqə kanallarınızı təqdim edin.',ru:'Представьте компанию, услуги и способы связи с клиентами.',ar:'عرّف بشركتك وخدماتك ووسائل التواصل مع العملاء.'},
+                features:{fa:['طراحی مدرن و اختصاصی','معرفی شرکت و خدمات','صفحات درباره ما و تماس','چندزبانه و واکنش‌گرا'],en:['Modern custom design','Company and service pages','About and contact pages','Multilingual and responsive'],tr:['Modern özel tasarım','Şirket ve hizmet sayfaları','Hakkımızda ve iletişim','Çok dilli ve duyarlı'],az:['Müasir fərdi dizayn','Şirkət və xidmət səhifələri','Haqqımızda və əlaqə','Çoxdilli və uyğunlaşan'],ru:['Современный индивидуальный дизайн','Страницы компании и услуг','О компании и контакты','Многоязычность и адаптивность'],ar:['تصميم حديث ومخصص','صفحات الشركة والخدمات','من نحن والاتصال','متعدد اللغات ومتجاوب']}
+            },
+            shop: {
+                title:{fa:'سایت فروشگاهی',en:'E-commerce Website',tr:'E-Ticaret Sitesi',az:'Onlayn Mağaza',ru:'Интернет-магазин',ar:'متجر إلكتروني'},
+                intro:{fa:'فروشگاه آنلاین خود را با امکانات نمایش و مدیریت محصولات راه‌اندازی کنید.',en:'Launch an online store with product display and management features.',tr:'Ürün görüntüleme ve yönetim özellikleriyle çevrimiçi mağazanızı kurun.',az:'Məhsul nümayişi və idarəetmə imkanları ilə onlayn mağazanızı yaradın.',ru:'Создайте интернет-магазин с каталогом и управлением товарами.',ar:'أنشئ متجرك الإلكتروني مع عرض المنتجات وإدارتها.'},
+                features:{fa:['طراحی اختصاصی فروشگاه','صفحه محصول و دسته‌بندی','سبد خرید و ثبت سفارش','پنل مدیریت و سئو پایه'],en:['Custom store design','Product and category pages','Cart and order placement','Admin panel and basic SEO'],tr:['Özel mağaza tasarımı','Ürün ve kategori sayfaları','Sepet ve sipariş','Yönetim paneli ve temel SEO'],az:['Fərdi mağaza dizaynı','Məhsul və kateqoriya səhifələri','Səbət və sifariş','İdarəetmə paneli və əsas SEO'],ru:['Индивидуальный дизайн магазина','Страницы товаров и категорий','Корзина и оформление заказа','Панель управления и базовое SEO'],ar:['تصميم متجر مخصص','صفحات المنتجات والتصنيفات','سلة التسوق وإتمام الطلب','لوحة الإدارة وتحسين SEO الأساسي']}
+            },
+            edu: {
+                title:{fa:'سایت آموزشی',en:'Educational Website',tr:'Eğitim Web Sitesi',az:'Təhsil Veb Saytı',ru:'Образовательный сайт',ar:'موقع تعليمي'},
+                intro:{fa:'برای معرفی دوره‌ها، مدرس‌ها و ارائه محتوای آموزشی.',en:'For presenting courses, instructors and learning content.',tr:'Kursları, eğitmenleri ve eğitim içeriklerini sunmak için.',az:'Kursları, müəllimləri və tədris məzmununu təqdim etmək üçün.',ru:'Для представления курсов, преподавателей и учебных материалов.',ar:'لعرض الدورات والمدرّسين والمحتوى التعليمي.'},
+                features:{fa:['معرفی دوره‌ها و سرفصل‌ها','صفحه مدرس و دانش‌پذیر','ثبت‌نام و فرم درخواست','طراحی واکنش‌گرا و مدیریت محتوا'],en:['Courses and curriculum pages','Instructor and student pages','Registration and request forms','Responsive design and content management'],tr:['Kurs ve müfredat sayfaları','Eğitmen ve öğrenci sayfaları','Kayıt ve başvuru formları','Duyarlı tasarım ve içerik yönetimi'],az:['Kurs və proqram səhifələri','Müəllim və tələbə səhifələri','Qeydiyyat və müraciət formaları','Uyğunlaşan dizayn və məzmun idarəetməsi'],ru:['Страницы курсов и программ','Страницы преподавателей и учеников','Регистрация и формы заявок','Адаптивный дизайн и управление контентом'],ar:['صفحات الدورات والمناهج','صفحات المدرّسين والطلاب','التسجيل ونماذج الطلب','تصميم متجاوب وإدارة المحتوى']}
+            }
+        };
+
+        let activeWebProductType = null;
+        const webPageIds = { personal: 'Personal', corporate: 'Corporate', shop: 'Shop', edu: 'Edu', mobile: 'Mobile', laptop: 'Laptop', watch: 'Watch' };
+        const digitalCategoryContent = {
+            mobile:{fa:'موبایل',en:'Mobile Phones',tr:'Cep Telefonları',az:'Mobil Telefonlar',ru:'Мобильные телефоны',ar:'الهواتف المحمولة'},
+            laptop:{fa:'لپ‌تاپ',en:'Laptops',tr:'Dizüstü Bilgisayarlar',az:'Noutbuklar',ru:'Ноутбуки',ar:'أجهزة الكمبيوتر المحمولة'},
+            watch:{fa:'ساعت هوشمند',en:'Smart Watches',tr:'Akıllı Saatler',az:'Ağıllı Saatlər',ru:'Умные часы',ar:'الساعات الذكية'}
+        };
+
+        function renderWebProducts(type) {
+            const digitalItem = digitalCategoryContent[type];
+            const item = webCategoryContent[type];
+            const suffix = webPageIds[type];
+            if ((!item && !digitalItem) || !suffix) return;
+            const lang = currentLang || 'fa';
+            const title = digitalItem ? (digitalItem[lang] || digitalItem.fa) : (item.title[lang] || item.title.fa);
+            const intro = digitalItem ? ({fa:'محصولات این دسته را مشاهده و خریداری کنید.',en:'Browse and buy products in this category.',tr:'Bu kategorideki ürünleri inceleyip satın alın.',az:'Bu kateqoriyadakı məhsullara baxın və alın.',ru:'Просматривайте и покупайте товары этой категории.',ar:'تصفح واشترِ منتجات هذه الفئة.'}[lang]) : (item.intro[lang] || item.intro.fa);
+            const labels = {
+                fa:{empty:'هنوز محصولی ثبت نشده',emptyImage:'جای تصویر محصول',name:'نام محصول',price:'قیمت محصول',buy:'خرید',add:'خرید'},
+                en:{empty:'No product added yet',emptyImage:'Product image area',name:'Product name',price:'Product price',buy:'Buy',add:'Buy'},
+                tr:{empty:'Henüz ürün eklenmedi',emptyImage:'Ürün görsel alanı',name:'Ürün adı',price:'Ürün fiyatı',buy:'Satın al',add:'Satın al'},
+                az:{empty:'Hələ məhsul əlavə edilməyib',emptyImage:'Məhsul şəkli sahəsi',name:'Məhsulun adı',price:'Məhsulun qiyməti',buy:'Al',add:'Al'},
+                ru:{empty:'Товары пока не добавлены',emptyImage:'Место для изображения товара',name:'Название товара',price:'Цена товара',buy:'Купить',add:'Купить'},
+                ar:{empty:'لم تتم إضافة منتجات بعد',emptyImage:'مساحة صورة المنتج',name:'اسم المنتج',price:'سعر المنتج',buy:'شراء',add:'شراء'}
+            }[lang] || {
+                empty:'هنوز محصولی ثبت نشده',emptyImage:'جای تصویر محصول',name:'نام محصول',price:'قیمت محصول',buy:'خرید',add:'خرید'
+            };
+            document.getElementById('webProducts' + suffix + 'Title').textContent = title;
+            document.getElementById('webProducts' + suffix + 'Intro').textContent = intro;
+            const backLabels = {fa:'بازگشت به سایت',en:'Back to website',tr:'Siteye dön',az:'Sayta qayıt',ru:'Вернуться на сайт',ar:'العودة إلى الموقع'};
+            const pageClose = document.querySelector('#webProducts' + suffix + 'Page .close-btn');
+            if (pageClose) pageClose.setAttribute('aria-label', backLabels[lang] || backLabels.fa);
+            const grid = document.getElementById('webProducts' + suffix + 'Grid');
+            const aliases = { personal:['personal','web_personal','web-personal','شخصی'], corporate:['corporate','web_corporate','web-corporate','شرکتی'], shop:['shop','store','web_shop','web-shop','فروشگاهی'], edu:['edu','education','web_edu','web-edu','آموزشی'] }[type];
+            const digitalTerms = {mobile:['mobile','phone','smartphone','موبایل','گوشی'],laptop:['laptop','notebook','لپ‌تاپ','لپ تاپ'],watch:['watch','smartwatch','ساعت','هوشمند']}[type];
+            const matches = (cachedProducts || []).filter(p => {
+                if (digitalItem) {
+                    const haystack = [p.fa,p.en,p.tr,p.az,p.ru,p.ar,p.name,p.title,p.category,p.subcategory,p.product_type].filter(Boolean).join(' ').toLowerCase();
+                    return digitalTerms.some(term => haystack.includes(term.toLowerCase()));
+                }
+                const marker = String(p.web_type || p.website_type || p.site_type || p.web_category || p.category || '').toLowerCase();
+                return marker && aliases.some(a => marker.includes(a.toLowerCase()));
+            }).slice(0, 8);
+            let html = matches.map(p => {
+                const productName = p[lang] || p.fa || p.name || title;
+                const price = p.price_irt || p.priceIRT || p.price || 0;
+                const imageHtml = p.image_url
+                    ? `<img class="web-product-image" src="${p.image_url}" alt="${productName}">`
+                    : `<div class="web-product-placeholder-image" aria-label="${labels.emptyImage}">📦</div>`;
+                return `<article class="web-product-card">${imageHtml}<h3>${productName}</h3><div class="web-price">${formatPrice(price)}</div><button class="btn" type="button" onclick="addToCart(${Number(p.id)})">${labels.add}</button></article>`;
+            }).join('');
+            const emptySlots = Math.max(0, 8 - matches.length);
+            for (let slot = 0; slot < emptySlots; slot++) {
+                html += `<article class="web-product-empty"><div class="web-product-placeholder-image" aria-label="${labels.emptyImage}">＋</div><h3>${labels.name}</h3><div class="web-price">${labels.price}</div><button class="btn" type="button" disabled>${labels.buy}</button></article>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function openWebProducts(type) {
+            if (!webCategoryContent[type] && !digitalCategoryContent[type]) return;
+            if (activeWebProductType) closeWebProducts(true);
+            activeWebProductType = type;
+            const suffix = webPageIds[type];
+            const page = document.getElementById('webProducts' + suffix + 'Page');
+            renderWebProducts(type);
+            page.hidden = false;
+            document.body.classList.add('web-products-open');
+            document.querySelectorAll('.web-products-page').forEach(el => { if (el !== page) el.hidden = true; });
+            const menu = document.getElementById('mobileMenu');
+            if (menu) menu.classList.remove('open');
+            const langMenu = document.getElementById('langMenu');
+            if (langMenu) langMenu.classList.remove('open');
+            const route = '#web-products-' + type;
+            if (location.hash !== route) history.pushState({ webProducts: type }, '', route);
+            page.scrollTop = 0;
+        }
+
+        function openCustomDesignPage() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) menu.classList.remove('open');
+            closeWebProducts();
+            const modal = document.getElementById('webFormModal');
+            modal.classList.add('custom-design-mode');
+            document.getElementById('customDesignNotice').hidden = false;
+            openWebForm('custom');
+            modal.classList.add('custom-design-mode');
+            document.getElementById('customDesignNotice').hidden = false;
+            document.getElementById('webFormTitle').textContent = translations[currentLang]?.webCustom || translations.fa.webCustom;
+        }
+
+        function closeWebProducts(skipHistory = false) {
+            Object.values(webPageIds).forEach(suffix => {
+                const page = document.getElementById('webProducts' + suffix + 'Page');
+                if (page) page.hidden = true;
+            });
+            activeWebProductType = null;
+            document.body.classList.remove('web-products-open');
+            if (!skipHistory && /^#web-products-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+        }
+        window.addEventListener('popstate', () => {
+            if (/^#web-products-/.test(location.hash)) {
+                const type = location.hash.replace('#web-products-', '');
+                if (webCategoryContent[type] || digitalCategoryContent[type]) openWebProducts(type);
+            } else if (activeWebProductType) {
+                closeWebProducts(true);
+            }
+        });
+
+        function openWebForm(type) {
+            autofillCustomerFields(getSession()?.user);
+            const typeLabels = { personal: 'شخصی', corporate: 'شرکتی', shop: 'فروشگاهی', edu: 'آموزشی', custom: 'با طرح دلخواه کاربر' };
+            const typeLabel = typeLabels[type] || type;
+            document.getElementById('webFormTitle').innerText = type === 'custom' ? (translations[currentLang]?.webCustom || translations.fa.webCustom) : `فرم درخواست طراحی سایت ${typeLabel}`;
+            document.getElementById('webFormModal').classList.toggle('custom-design-mode', type === 'custom');
+            document.getElementById('customDesignNotice').hidden = type !== 'custom';
+            document.getElementById('webFormModal').classList.add('open');
+            document.getElementById('webFormModal').setAttribute('data-type', typeLabel);
+            rotatingPlatformIndex = 0;
+            updateRotatingSubmitBtn();
+            if (rotatingBtnInterval) clearInterval(rotatingBtnInterval);
+            rotatingBtnInterval = setInterval(updateRotatingSubmitBtn, 5000);
+        }
+
+        function closeWebForm() {
+            document.getElementById('webFormModal').classList.remove('open', 'custom-design-mode');
+            document.getElementById('customDesignNotice').hidden = true;
+            if (rotatingBtnInterval) clearInterval(rotatingBtnInterval);
+        }
+
+        async function submitWebForm() {
+            const type = document.getElementById('webFormModal').getAttribute('data-type') || '';
+            const domain = document.getElementById('wf-domain').value.trim();
+            const company = document.getElementById('wf-company').value.trim();
+            const business = document.getElementById('wf-business').value.trim();
+            const color = document.getElementById('wf-color').value.trim();
+            const enamad = document.getElementById('wf-enamad').value.trim();
+            const time = document.getElementById('wf-time').value.trim();
+            const phone = document.getElementById('wf-phone').value.trim();
+            const desc = document.getElementById('wf-desc').value.trim();
+            const session = getSession();
+
+            if (!domain || !company || !business || !color || !time || !phone) {
+                showToast('لطفاً همه فیلدهای اجباری را پر کنید.', 'error');
+                return;
+            }
+
+            const trackingCode = 'WEB-' + Math.floor(100000 + Math.random() * 900000);
+            const itemsObj = [{ name: `طراحی سایت ${type}`, qty: 1, priceIRT: 0, order_group: 'service' }];
+            const payload = {
+                tracking_code: trackingCode,
+                name: company,
+                phone: phone,
+                address: `نوع سایت: ${type} | دامنه: ${domain} | کسب‌وکار: ${business} | رنگ: ${color} | آدرس اینماد: ${enamad || 'ثبت نشده'} | زمان: ${time} | توضیحات: ${desc}`,
+                pay_method: 'iran_online',
+                items: itemsObj,
+                total: 0,
+                status: 'درحال تایید سفارش',
+                paid: false
+            };
+            if (session?.user?.id) payload.user_id = session.user.id;
+
+            try {
+                let res = await fetch(SUPABASE_URL + '/rest/v1/orders', {
+                    method: 'POST',
+                    headers: { ...getHeaders(session?.access_token), 'Prefer': 'return=minimal' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok && payload.user_id) {
+                    delete payload.user_id;
+                    await fetch(SUPABASE_URL + '/rest/v1/orders', {
+                        method: 'POST',
+                        headers: { ...getHeaders(session?.access_token), 'Prefer': 'return=minimal' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+            } catch (e) {
+                console.error('Supabase error:', e);
+            }
+
+            const msg = `🌐 درخواست طراحی سایت ${type}\nکد پیگیری: ${trackingCode}\n۱. دامنه: ${domain}\n۲. نام سایت/شرکت: ${company}\n۳. نوع کسب‌وکار: ${business}\n۴. رنگ مورد علاقه: ${color}\n۵. آدرس اینماد: ${enamad || 'ثبت نشده'}\n۶. زمان تحویل: ${time}\n۷. شماره تماس: ${phone}\n۸. توضیحات: ${desc}`;
+            const p = webPlatforms[(rotatingPlatformIndex - 1 + webPlatforms.length) % webPlatforms.length];
+            let url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+            if (p.key === 'tg') url = `https://t.me/${ADMIN_TG}?text=${encodeURIComponent(msg)}`;
+            else if (p.key === 'rubika') url = `https://rubika.ir/${ADMIN_RUBIKA}`;
+            else if (p.key === 'bale') url = `https://ble.ir/${ADMIN_BALE}`;
+
+            window.open(url, '_blank');
+            showToast('درخواست شما ثبت و ارسال شد ✅', 'success');
+            closeWebForm();
+        }
+
+        function openPortfolio() {
+            document.getElementById('portfolioModal').classList.add('open');
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+        function closePortfolio() { document.getElementById('portfolioModal').classList.remove('open'); }
+
+        function quickFilter(cat, keyword) {
+            setCategory(cat);
+            currentSearch = keyword;
+            document.getElementById('searchInput').value = keyword;
+            renderProducts();
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.querySelector('.section-box').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatPrice(priceIRT) {
+            const c = currencyRates[currentLang] || currencyRates.fa;
+            const val = priceIRT * c.rate;
+            const formatted = val.toLocaleString(c.locale, { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals });
+            return `${formatted} ${c.symbol}`;
+        }
+
+        function getShippingCost() { return 0; }
+
+        async function loadProductsCache() {
+            try {
+                const res = await fetch(SUPABASE_URL + '/rest/v1/products?select=*&order=id.asc', { headers: getHeaders() });
+                if (res.ok) cachedProducts = await res.json();
+            } catch (e) { console.error('Products cache error:', e); }
+        }
+
+        function findProduct(id) {
+            return cachedProducts.find(x => x.id === id) || productsData.find(x => x.id === id);
+        }
+
+        async function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+            const t = translations[currentLang] || translations.fa;
+            if (cachedProducts.length === 0) await loadProductsCache();
+            grid.innerHTML = '';
+
+            if (!cachedProducts || cachedProducts.length === 0) {
+                placeholderCards.forEach((p, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card placeholder';
+                    card.style.animationDelay = (i * 0.07) + 's';
+                    card.innerHTML = `<span class="product-badge soon">به زودی</span><div class="product-emoji">${p.emoji}</div><div class="product-name">${p[currentLang] || p.fa}</div><div class="placeholder-note">محصولات به زودی اضافه می‌شوند</div>`;
+                    grid.appendChild(card);
+                });
+                return;
+            }
+
+            const badgeMap = { new: 'جدید', sale: 'فروش ویژه', soon: 'به زودی' };
+            cachedProducts.forEach((p, i) => {
+                if (currentCategory !== 'all' && p.category !== currentCategory) return;
+                if (currentSearch) {
+                    const s = currentSearch.toLowerCase();
+                    if (![p.fa, p.en, p.tr, p.az, p.ru, p.ar].some(v => (v || '').toLowerCase().includes(s))) return;
+                }
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.animationDelay = (i * 0.07) + 's';
+                const productName = p[currentLang] || p.fa || 'محصول';
+                const productPrice = p.price_irt || 0;
+                const stockTxt = (p.stock !== undefined && p.stock !== null) ? `موجودی: ${p.stock}` : '';
+                card.innerHTML = `
+                    <span class="product-badge ${p.badge_type || 'new'}">${badgeMap[p.badge_type] || 'جدید'}</span>
+                    ${p.image_url ? `<img src="${p.image_url}" alt="${productName}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;">` : `<div class="product-emoji">${p.emoji || '📦'}</div>`}
+                    <div class="product-name">${productName}</div>
+                    <div class="product-price">${formatPrice(productPrice)}</div>
+                    ${stockTxt ? `<div class="product-stock">${stockTxt}</div>` : ''}
+                    <button class="btn" onclick="addToCart(${p.id})">${t.addToCartTxt}</button>`;
+                grid.appendChild(card);
+            });
+            if (grid.innerHTML === '') grid.innerHTML = `<div style="text-align:center;padding:20px;opacity:.7;">${t.emptyProducts}</div>`;
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const adminMessages = ['سلام، برای طراحی سایت فروشگاهی سوال دارم.', 'سلام، برای طراحی سایت شرکتی سوال دارم.', 'سلام، برای طراحی لوگو و برندینگ سوال دارم.'];
+            servicesData.forEach((s, idx) => {
+                const featuresMap = { fa: s.fFa, en: s.fEn, tr: s.fTr, az: s.fAz, ru: s.fRu, ar: s.fAr };
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.innerHTML = `<div class="service-title">${s[currentLang] || s.fa}</div><div class="service-price">💰 قیمت‌گذاری پس از مشاوره</div><div class="service-features">${featuresMap[currentLang] || s.fFa}</div><a class="btn" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(adminMessages[idx])}" target="_blank">سفارش در واتساپ</a>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderReviews() {
+            const grid = document.getElementById('reviewsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const nameMap = { fa: 'nameFa', en: 'nameEn', tr: 'nameTr', az: 'nameAz', ru: 'nameRu', ar: 'nameAr' };
+            reviewsData.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `<div class="review-stars">${r.stars}</div><div>${r[currentLang] || r.fa}</div><div class="review-name">${r[nameMap[currentLang]] || r.nameFa}</div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            renderProducts();
+        }
+        function applyFilters() {
+            currentSearch = document.getElementById('searchInput').value.trim();
+            renderProducts();
+        }
+        function toggleMenu(id) { document.getElementById(id).classList.toggle('open'); }
+        function toggleSub(id) { document.getElementById(id).classList.toggle('open'); }
+        function toggleTheme() { document.body.classList.toggle('light'); }
+        function toggleLangMenu() {
+            document.getElementById('langMenu').classList.toggle('open');
+            document.getElementById('langGlobeBtn').classList.toggle('open');
+        }
+        function toggleCalendar() { document.getElementById('calendarPopup').classList.toggle('open'); }
+
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('supportPanel');
+            const btn = document.querySelector('.icon-btn[title="پشتیبانی"]');
+            if (panel && btn && panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) panel.classList.remove('open');
+            const lmenu = document.getElementById('langMenu');
+            const lbtn = document.getElementById('langGlobeBtn');
+            if (lmenu && lbtn && lmenu.classList.contains('open') && !lmenu.contains(e.target) && !lbtn.contains(e.target)) {
+                lmenu.classList.remove('open');
+                lbtn.classList.remove('open');
+            }
+            const calPopup = document.getElementById('calendarPopup');
+            const calBtn = document.querySelector('.cal-btn');
+            if (calPopup && calBtn && calPopup.classList.contains('open') && !calPopup.contains(e.target) && !calBtn.contains(e.target)) calPopup.classList.remove('open');
+        });
+
+        async function addToCart(productId) {
+            if (cachedProducts.length === 0) await loadProductsCache();
+            const p = findProduct(productId);
+            if (!p) return;
+            const item = cart.find(i => i.id === productId);
+            if (item) item.qty++;
+            else cart.push({ id: productId, qty: 1 });
+            saveCart();
+            updateCartUI();
+            showToast(`${p[currentLang] || p.fa || 'محصول'} به سبد اضافه شد ✅`, 'success');
+        }
+
+        function saveCart() { localStorage.setItem('nexorat_cart', JSON.stringify(cart)); }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            const badge = document.getElementById('cartBadge');
+            if (!container) return;
+            let totalIRT = 0, count = 0;
+            container.innerHTML = '';
+            cart.forEach((item, index) => {
+                const p = findProduct(item.id);
+                if (!p) return;
+                const price = p.price_irt !== undefined ? p.price_irt : p.priceIRT;
+                totalIRT += price * item.qty;
+                count += item.qty;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `<span>${p[currentLang] || p.fa || 'محصول'} × ${item.qty}</span><span style="color:var(--gold);font-weight:bold;">${formatPrice(price * item.qty)}</span><button onclick="removeFromCart(${index})">حذف</button>`;
+                container.appendChild(div);
+            });
+            totalEl.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;color:var(--gold);border-top:1px solid var(--gold);padding-top:8px;"><span>${(translations[currentLang] || translations.fa).cartTotalLabel || 'جمع کل:'}</span><span>${formatPrice(totalIRT)}</span></div>`;
+            badge.innerText = count;
+            badge.classList.toggle('show', count > 0);
+        }
+
+        function removeFromCart(index) { cart.splice(index, 1); saveCart(); updateCartUI(); }
+
+        function openDrawer(id) {
+            closeAllDrawers();
+            document.getElementById(id).classList.add('open');
+            document.getElementById('overlay').classList.add('open');
+            if (id === 'cartDrawer') updateCartUI();
+        }
+        function closeDrawer(id) {
+            document.getElementById(id).classList.remove('open');
+            document.getElementById('overlay').classList.remove('open');
+        }
+        function closeAllDrawers() {
+            document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open'));
+            document.getElementById('overlay').classList.remove('open');
+        }
+
+        function showOrderForm() {
+            if (cart.length === 0) { showToast('سبد خرید خالی است!', 'error'); return; }
+            autofillCustomerFields(getSession()?.user);
+            document.getElementById('orderForm').style.display = 'block';
+        }
+
+        function normalizeOrderPhone(value) {
+            return String(value || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+        }
+
+        function classifyCartItem(product) {
+            const raw = [
+                product?.category, product?.type, product?.group, product?.product_type,
+                product?.service_type, product?.fa, product?.name, product?.title
+            ].filter(Boolean).join(' ').toLowerCase();
+            const serviceTerms = ['خدمات اینترنتی','طراحی سایت','سایت فروشگاهی','سایت شرکتی',
+                'سایت شخصی','سایت آموزشی','هوش مصنوعی','chatgpt','chat gpt','claude','deepseek',
+                'اشتراک','website','subscription','artificial intelligence'];
+            const digitalTerms = ['کالای دیجیتال','موبایل','گوشی','لپ تاپ','لپ‌تاپ','هدفون',
+                'ایرپاد','ساعت هوشمند','iphone','samsung','airpod','laptop','headphone','smartwatch'];
+            if (serviceTerms.some(term => raw.includes(term))) return 'service';
+            if (digitalTerms.some(term => raw.includes(term))) return 'digital';
+            return 'unknown';
+        }
+
+        function classifyOrder(order) {
+            const items = Array.isArray(order?.items) ? order.items : [];
+            const tags = items.flatMap(item => [
+                item.order_group, item.order_type, item.category, item.type, item.product_type,
+                item.name, item.title, item.description
+            ]).filter(Boolean).join(' ').toLowerCase();
+            if (items.some(item => item.order_group === 'service' || item.order_type === 'service') ||
+                ['خدمات اینترنتی','طراحی سایت','سایت فروشگاهی','سایت شرکتی','سایت شخصی','سایت آموزشی',
+                 'هوش مصنوعی','chatgpt','claude','deepseek','اشتراک','website','subscription'].some(x => tags.includes(x))) {
+                return 'service';
+            }
+            return 'digital';
+        }
+
+        function phoneSearchVariants(phone) {
+            const raw = String(phone || '').trim();
+            const digits = normalizeOrderPhone(raw);
+            const variants = new Set();
+            if (raw) variants.add(raw);
+            if (digits) {
+                variants.add(digits);
+                if (digits.startsWith('98')) variants.add('0' + digits.slice(2));
+                else if (digits.startsWith('0098')) variants.add('0' + digits.slice(4));
+                else if (digits.startsWith('0')) variants.add('98' + digits.slice(1));
+                else if (digits.length === 10) variants.add('0' + digits);
+            }
+            return [...variants].filter(Boolean);
+        }
+
+        async function fetchOrdersForPhone(phone, accessToken, userId) {
+            const headers = getHeaders(accessToken);
+            const map = new Map();
+
+            if (userId) {
+                try {
+                    const resUid = await fetch(`${SUPABASE_URL}/rest/v1/orders?user_id=eq.${encodeURIComponent(userId)}&select=*&order=created_at.desc`, { headers });
+                    if (resUid.ok) {
+                        const rows = await resUid.json();
+                        (rows || []).forEach(r => map.set(r.id ?? r.tracking_code, r));
+                    }
+                } catch (e) {}
+            }
+
+            const variants = phoneSearchVariants(phone);
+            if (variants.length) {
+                const filter = `phone=in.(${variants.map(v => encodeURIComponent(v)).join(',')})`;
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?${filter}&select=*&order=created_at.desc`, { headers });
+                if (res.ok) {
+                    const rows = await res.json();
+                    (rows || []).forEach(r => map.set(r.id ?? r.tracking_code, r));
+                } else {
+                    const retry = await fetch(`${SUPABASE_URL}/rest/v1/orders?phone=eq.${encodeURIComponent(variants[0])}&select=*&order=created_at.desc`, { headers });
+                    if (retry.ok) {
+                        const rows = await retry.json();
+                        (rows || []).forEach(r => map.set(r.id ?? r.tracking_code, r));
+                    }
+                }
+            }
+
+            return Array.from(map.values()).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+        }
+
+        async function placeOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const payMethod = document.getElementById('paymentMethod').value;
+            const session = getSession();
+
+            if (!name || !phone || !address) { showToast('لطفاً همه فیلدها را پر کنید.', 'error'); return; }
+            if (cart.length === 0) return;
+
+            const trackingCode = 'NX-' + Math.floor(100000 + Math.random() * 900000);
+            const totalIRT = cart.reduce((s, i) => {
+                const p = findProduct(i.id);
+                const price = p ? (p.price_irt !== undefined ? p.price_irt : p.priceIRT) : 0;
+                return s + price * i.qty;
+            }, 0);
+            const itemsList = cart.map(i => {
+                const p = findProduct(i.id);
+                return `${p ? (p.fa || p[currentLang] || '') : ''} × ${i.qty}`;
+            }).join('\n');
+            const detailedItems = cart.map(i => {
+                const p = findProduct(i.id);
+                const itemType = classifyCartItem(p || {});
+                return {
+                    name: p ? (p.fa || p[currentLang] || '') : '',
+                    priceIRT: p ? (p.price_irt ?? p.priceIRT ?? 0) : 0,
+                    qty: i.qty,
+                    order_group: itemType,
+                    category: p?.category || p?.type || (itemType === 'service' ? 'خدمات اینترنتی' : 'کالای دیجیتال')
+                };
+            });
+            const orderKind = detailedItems.some(i => i.order_group === 'service') ? 'service' : 'digital';
+
+            const payload = {
+                tracking_code: trackingCode, name, phone, address, pay_method: payMethod,
+                items: detailedItems,
+                total: totalIRT, shipping_cost: 0, shipping_method: 'none',
+                status: orderKind === 'service' ? 'درحال تایید سفارش' : 'درحال بررسی',
+                paid: false
+            };
+            if (session?.user?.id) payload.user_id = session.user.id;
+
+            try {
+                let res = await fetch(SUPABASE_URL + '/rest/v1/orders', {
+                    method: 'POST',
+                    headers: { ...getHeaders(session?.access_token), 'Prefer': 'return=minimal' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok && payload.user_id) {
+                    delete payload.user_id;
+                    res = await fetch(SUPABASE_URL + '/rest/v1/orders', {
+                        method: 'POST',
+                        headers: { ...getHeaders(session?.access_token), 'Prefer': 'return=minimal' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+                if (!res.ok) {
+                    const errorText = await res.text().catch(() => '');
+                    console.error('Order insert failed:', res.status, errorText);
+                    showToast('ثبت سفارش در سرور انجام نشد. لطفاً دوباره تلاش کنید.', 'error');
+                    return;
+                }
+            } catch (e) {
+                console.error('Supabase error:', e);
+                showToast('ارتباط با سرور برقرار نشد؛ سفارش ثبت نشد.', 'error');
+                return;
+            }
+
+            const waMsg = `🛒 سفارش جدید NexoraT\nکد پیگیری: ${trackingCode}\nنام: ${name}\nتلفن: ${phone}\nآدرس: ${address}\nروش پرداخت: ${payMethod}\n---\n${itemsList}\n---\nجمع کل: ${totalIRT.toLocaleString('fa-IR')} تومان`;
+            window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`, '_blank');
+
+            cart = [];
+            saveCart();
+            updateCartUI();
+            document.getElementById('orderForm').style.display = 'none';
+            closeDrawer('cartDrawer');
+            showToast(`سفارش ثبت شد! کد پیگیری: ${trackingCode}`, 'success');
+            document.getElementById('loginPhone').value = phone;
+
+            if (session && session.user) {
+                openMemberPortal(session.user, phone);
+            } else {
+                openDrawer('customerDrawer');
+                showMyOrders();
+            }
+        }
+
+        function updateDates() {
+            const now = new Date();
+            const faDate = now.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+            const enDate = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            document.getElementById('datePill').innerText = '📅 ' + (currentLang === 'fa' ? faDate : enDate);
+            document.getElementById('cal-shamsi').innerText = faDate;
+            document.getElementById('cal-miladi').innerText = now.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function setLang(lang, deferProductRender = false) {
+            if (!translations[lang]) lang = 'fa';
+            currentLang = lang;
+            const t = translations[lang] || translations.fa;
+            document.getElementById("mi-digital").innerText = t.menuDigital + " ▾";
+            document.getElementById("mi-internet").innerText = t.menuInternet + " ▾";
+            document.getElementById("mi-portfolio").innerText = t.menuPortfolio;
+            document.getElementById("mi-ai").innerText = t.menuAI + " ▾";
+            document.getElementById("mi-webdesign").innerText = t.menuWeb + " ▾";
+            document.getElementById("mi-web-personal").innerText = t.webPersonal;
+            document.getElementById("mi-web-corporate").innerText = t.webCorporate;
+            document.getElementById("mi-web-shop").innerText = t.webShop;
+            document.getElementById("mi-web-edu").innerText = t.webEdu;
+            document.getElementById("mi-web-custom").innerText = t.webCustom;
+            document.getElementById("products-title").innerText = t.productsTitle;
+            document.getElementById("services-title").innerText = t.servicesTitle;
+            document.getElementById("reviews-title").innerText = t.reviewsTitle;
+            document.getElementById("mi-mobile").innerText = t.mobile;
+            document.getElementById("mi-laptop").innerText = t.laptop;
+            document.getElementById("mi-headphone").innerText = t.headphone;
+            document.getElementById("mi-watch").innerText = t.watch;
+            document.getElementById("ms-wa-text").innerText = t.wa;
+            document.getElementById("ms-bale-text").innerText = t.bale;
+            document.getElementById("ms-rubika-text").innerText = t.rubika;
+            document.getElementById("ms-tg-text").innerText = t.tg;
+            document.getElementById("ms-ig-text").innerText = t.ig;
+            document.getElementById("ms-call-text").innerText = t.call;
+            document.getElementById("ms-email-text").innerText = t.email;
+            document.getElementById("cart-title").innerText = t.cartTitle;
+            document.getElementById("customer-title").innerText = t.customerTitle;
+            document.getElementById("btn-checkout").innerText = t.checkout;
+            document.getElementById("btn-my-orders").innerText = t.myOrders;
+            document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+            document.getElementById("lbl-name").innerText = t.lblName;
+            document.getElementById("lbl-phone").innerText = t.lblPhone;
+            document.getElementById("lbl-pay").innerText = t.lblPay;
+            document.getElementById("opt-pay1").innerText = t.optPay1;
+            document.getElementById("opt-pay2").innerText = t.optPay2;
+            document.getElementById("opt-pay3").innerText = t.optPay3;
+            document.getElementById("lbl-address").innerText = t.lblAddress;
+            document.getElementById("btn-submit-order").innerText = t.btnSubmitOrder;
+            document.getElementById("lbl-login").innerText = t.lblLogin;
+            document.getElementById("ft-about-title").innerText = t.ftAboutTitle;
+            document.getElementById("ft-about-text").innerText = t.ftAboutText;
+            document.getElementById("ft-links-title").innerText = t.ftLinksTitle;
+            document.getElementById("ft-cart").innerText = t.ftCart;
+            document.getElementById("ft-support").innerText = t.ftSupport;
+            document.getElementById("ft-contact-title").innerText = t.ftContactTitle;
+            document.getElementById("ft-email").innerText = t.ftEmail;
+            document.getElementById("ft-loc").innerText = t.ftLoc;
+            document.getElementById("ft-bottom").innerText = t.ftBottom;
+
+            const fBtns = document.querySelectorAll('#filterButtons .filter-btn');
+            if (fBtns.length === 3) { fBtns[0].innerText = t.filterAll; fBtns[1].innerText = t.filterDigital; fBtns[2].innerText = t.filterClothing; }
+
+            document.getElementById("cal-title").innerText = t.calTitle;
+            document.getElementById("cal-shamsi-label").innerText = t.calShamsi;
+            document.getElementById("cal-miladi-label").innerText = t.calMiladi;
+
+            const flags = { fa: '🇮🇷', en: '🇬🇧', tr: '🇹🇷', az: '🇦🇿', ru: '🇷🇺', ar: '🇸🇦' };
+            const names = { fa: 'فارسی (ریال)', en: 'English (USD)', tr: 'Türkçe (Lira)', az: 'Azərbaycanca (Manat)', ru: 'Русский (Рубль)', ar: 'العربية (ريال)' };
+            document.getElementById('currentLangFlag').innerText = flags[lang];
+            document.getElementById('currentLangName').innerText = names[lang];
+
+            document.querySelectorAll('.lang-menu button').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.querySelector(`.lang-menu button[data-lang="${lang}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            document.getElementById('langMenu').classList.remove('open');
+            document.getElementById('langGlobeBtn').classList.remove('open');
+            document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.web-products-page').forEach(page => { page.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr'; page.lang = lang; });
+
+            localStorage.setItem('nexorat_lang', lang);
+            if (!deferProductRender) renderProducts();
+            renderServices();
+            renderReviews();
+            updateCartUI();
+            updateDates();
+            updateRotatingContact();
+            updateRotatingSubmitBtn();
+            if (activeWebProductType) renderWebProducts(activeWebProductType);
+        }
+
+        const contactItems = [
+            { cls: 'wa', href: `https://wa.me/${ADMIN_WA}`, tooltip: 'پشتیبانی واتساپ', icon: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.6.4 1.3 1.3 2.5 2.4 3.4 1.3 1.1 2.8 1.8 4.2 1.8.6 0 1.2-.2 1.7-.6.2-.2.4-.5.4-.8v-.5c0-.2-.1-.3-.3-.4z"/></svg>' },
+            { cls: 'bale', href: `https://ble.ir/${ADMIN_BALE}`, tooltip: 'پشتیبانی بله', icon: '<img class="ico-img" src="https://i.ibb.co/MyVxKpnT/MG-20261227-175403.jpg" alt="بله">' },
+            { cls: 'rubika', href: `https://rubika.ir/${ADMIN_RUBIKA}`, tooltip: 'پشتیبانی روبیکا', icon: '<img class="ico-img" src="https://i.ibb.co/DD9fwRxF/MG-20261227-175324.jpg" alt="روبیکا">' },
+            { cls: 'tg', href: 'https://t.me/Nexoratir', tooltip: 'تلگرام', icon: '<svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.6 13.4 1.7 11.9c-1.1-.3-1.1-1.1.2-1.6l18.3-7.1c.9-.3 1.7.2 1.7 1.2z"/></svg>' },
+            { cls: 'call', href: 'tel:+989185497581', tooltip: 'تماس تلفنی', icon: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>' },
+            { cls: 'email', href: 'mailto:shahituraltcaz1258@gmail.com', tooltip: 'ارسال ایمیل', icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>' }
+        ];
+
+        let contactIndex = 0;
+        function updateRotatingContact() {
+            const el = document.getElementById('rotatingContact');
+            if (!el) return;
+            const item = contactItems[contactIndex % contactItems.length];
+            el.className = 'wa-floating ' + item.cls;
+            el.href = item.href;
+            document.getElementById('rotatingIcon').innerHTML = item.icon;
+            document.getElementById('rotatingTooltip').innerText = item.tooltip;
+            contactIndex++;
+        }
+
+        function getOrderType(order) {
+            return classifyOrder(order) === 'service' ? 'service' : 'goods';
+        }
+
+        const GOODS_STEPS = ['درحال بررسی', 'تایید سفارش', 'درحال ارسال', 'تحویل داده شد'];
+        const SERVICE_STEPS = ['درحال تایید سفارش', 'درحال بررسی', 'تکمیل شده'];
+
+        function mapGoodsStatus(status) {
+            const s = String(status || '').trim();
+            if (s.includes('تحویل')) return 3;
+            if (s.includes('ارسال')) return 2;
+            if (s.includes('تایید') || s.includes('تأیید') || s.includes('پرداخت')) return 1;
+            return 0;
+        }
+
+        function mapServiceStatus(status) {
+            const s = String(status || '').trim();
+            if (s.includes('تکمیل')) return 2;
+            if (s.includes('بررسی')) return 1;
+            return 0;
+        }
+
+        function renderStatusSteps(order) {
+            const type = getOrderType(order);
+            const steps = type === 'service' ? SERVICE_STEPS : GOODS_STEPS;
+            const current = type === 'service' ? mapServiceStatus(order.status) : mapGoodsStatus(order.status);
+            const stepsHtml = steps.map((label, idx) => {
+                let cls = 'status-step';
+                if (idx < current) cls += ' done';
+                else if (idx === current) cls += ' current';
+                return `<div class="${cls}">${idx + 1}. ${label}</div>`;
+            }).join('');
+            return `<div class="status-steps">${stepsHtml}</div>`;
+        }
+
+        (async function init() {
+            try {
+                setLang(currentLang, true);
+                if (/^#web-products-/.test(location.hash)) {
+                    const initialWebType = location.hash.replace('#web-products-', '');
+                    if (webCategoryContent[initialWebType] || digitalCategoryContent[initialWebType]) openWebProducts(initialWebType);
+                }
+            } finally {
+                document.documentElement.classList.remove('i18n-loading');
+            }
+            autofillCustomerFields(getSession()?.user);
+            updateRotatingContact();
+            setInterval(updateRotatingContact, 5000);
+            await loadProductsCache();
+            renderProducts();
+        })();
+    </script>
+</body>
+</html>
