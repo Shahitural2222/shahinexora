@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل ادمین | NexoraT</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root { --bg:#000;--text:#fff;--border:#333;--gold:#d4af37;--gold-light:#f5d76e;--card-bg:#0f0f0f;--menu-bg:#0a0a0a; }
+        *{box-sizing:border-box}
+        body{background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;margin:0;padding:0}
+        .login-box{max-width:380px;margin:100px auto;padding:30px;background:var(--card-bg);border:2px solid var(--gold);border-radius:18px;text-align:center;box-shadow:0 0 30px rgba(212,175,55,.25)}
+        .login-box h2{color:var(--gold);font-size:22px;margin:0 0 20px}
+        .login-box input{width:100%;padding:12px;margin-bottom:12px;background:var(--bg);color:var(--text);border:1px solid var(--gold);border-radius:10px;font-family:inherit;font-size:14px;text-align:center}
+        .btn{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;border:none;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:900;font-size:14px;width:100%;transition:.2s}
+        .btn:hover{filter:brightness(1.1)}
+        .btn-sm{padding:6px 12px;font-size:12px;width:auto}
+        .btn-danger{background:#e74c3c;color:#fff}
+        .btn-green{background:#2ecc71;color:#000}
+        .btn-blue{background:#3498db;color:#fff}
+        .btn-orange{background:#f39c12;color:#000}
+        #adminPanel{display:none;padding:15px;max-width:1200px;margin:0 auto}
+        .admin-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+        .admin-header h1{color:var(--gold);font-size:20px;margin:0}
+        .tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+        .tab-btn{padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold;font-size:14px;font-family:inherit;border:1px solid var(--gold);background:var(--card-bg);color:var(--gold);transition:.2s}
+        .tab-btn.active{background:var(--gold);color:#000}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+        .stat-card{background:var(--card-bg);border:1px solid var(--gold);border-radius:12px;padding:14px;text-align:center}
+        .stat-num{color:var(--gold);font-size:24px;font-weight:900}
+        .stat-lbl{font-size:12px;opacity:.8;margin-top:4px}
+        .search-box{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+        .search-box input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit}
+        .order-item,.product-item{background:var(--card-bg);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px}
+        .order-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+        .order-code{color:var(--gold);font-weight:900;font-size:15px}
+        .order-status{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:bold}
+        .status-pending{background:#f39c12;color:#000}
+        .status-paid{background:#2ecc71;color:#000}
+        .status-shipped{background:#3498db;color:#fff}
+        .status-delivered{background:#27ae60;color:#fff}
+        .status-canceled{background:#e74c3c;color:#fff}
+        .order-row{font-size:13px;margin:4px 0;opacity:.9}
+        .order-row strong{color:var(--gold)}
+        .order-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+        .tracking-flow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;padding:10px;background:#090909;border:1px solid #292929;border-radius:10px}
+        .tracking-step{flex:1 1 130px;text-align:center;padding:9px 7px;border:1px solid #444;border-radius:8px;color:#aaa;font-size:11px}
+        .tracking-step.done{border-color:#2ecc71;background:#12301f;color:#8ff0ae}
+        .tracking-step.current{border-color:var(--gold);background:#2b2410;color:var(--gold-light);font-weight:bold}
+        .tracking-caption{font-size:12px;color:var(--gold);margin:10px 0 5px;font-weight:bold}
+
+        .order-actions button,.order-actions a{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;text-decoration:none;border:none;transition:.2s}
+        .order-actions a:hover,.order-actions button:hover{transform:scale(1.05)}
+        .loading{text-align:center;padding:30px;opacity:.7}
+        .empty{text-align:center;padding:30px;opacity:.6}
+        .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+        .form-row label{display:block;font-size:12px;color:var(--gold);margin-bottom:4px}
+        .form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px}
+        .form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--gold);outline:none}
+        .check-inline{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--gold);border-radius:8px;background:#121006;cursor:pointer;font-size:13px;color:var(--gold-light)}
+        .check-inline input{width:auto;margin:0}
+        .product-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+        .product-emoji-big{font-size:32px}
+        .product-img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)}
+        .product-name-admin{font-weight:bold;color:var(--gold);font-size:14px}
+        .product-price-admin{font-size:13px;opacity:.85}
+        .catalog-home{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 20px}.catalog-card{background:var(--card-bg);border:1px solid var(--gold);border-radius:14px;padding:20px 14px;text-align:center;cursor:pointer;color:var(--text);font-family:inherit;transition:.2s}.catalog-card:hover{background:#1b180d;transform:translateY(-2px);box-shadow:0 5px 18px #d4af3730}.catalog-card .catalog-icon{font-size:30px;display:block;margin-bottom:8px}.catalog-card strong{color:var(--gold);font-size:15px}.catalog-card small{display:block;opacity:.7;margin-top:7px;font-size:11px}.catalog-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.catalog-nav button{font-family:inherit}.catalog-section-title{color:var(--gold);margin:8px 0}.catalog-back{background:#222;color:#fff;border:1px solid #555;padding:9px 14px;border-radius:9px;cursor:pointer}.catalog-hidden{display:none!important}
+        .password-box{max-width:400px;margin:20px auto;padding:20px;background:var(--card-bg);border:1px solid var(--gold);border-radius:14px}
+        .password-box h3{color:var(--gold);margin-top:0;text-align:center}
+        .password-box input{width:100%;padding:10px;margin-bottom:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit}
+        .msg-box{padding:10px;border-radius:8px;margin-bottom:10px;font-size:13px;text-align:center}
+        .msg-success{background:#2ecc71;color:#000}
+        .msg-error{background:#e74c3c;color:#fff}
+        .pager{display:flex;gap:8px;justify-content:center;margin-top:15px;flex-wrap:wrap}
+        .pager button{padding:6px 12px;border-radius:8px;border:1px solid var(--gold);background:var(--card-bg);color:var(--gold);cursor:pointer;font-family:inherit}
+        .pager button.active{background:var(--gold);color:#000;font-weight:bold}
+        @media(max-width:600px){.login-box{margin:50px 15px;padding:20px}}
+    </style>
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+    <h2>🔐 پنل ادمین NexoraT</h2>
+    <input type="email" id="adminEmail" placeholder="ایمیل ادمین" dir="ltr">
+    <input type="password" id="adminPass" placeholder="رمز عبور را وارد کنید" onkeypress="if(event.key==='Enter') login()">
+    <button class="btn" onclick="login()">ورود</button>
+    <div id="loginError" style="color:#e74c3c;font-size:13px;margin-top:10px;"></div>
+</div>
+
+<div id="adminPanel">
+    <div class="admin-header">
+        <h1>📊 پنل مدیریت NexoraT</h1>
+        <button class="btn btn-sm btn-danger" onclick="logout()">خروج</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('orders')">📦 سفارش‌ها</button>
+        <button class="tab-btn" onclick="switchTab('products')">🛒 مدیریت محصولات</button>
+        <button class="tab-btn" onclick="switchTab('settings')">⚙️ تنظیمات</button>
+    </div>
+
+    <div class="tab-content active" id="tab-orders">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجو با کد پیگیری، نام یا شماره تلفن..." oninput="renderOrders()">
+            <button class="btn btn-sm" onclick="loadOrders()">🔄 بروزرسانی</button>
+            <button class="btn btn-sm btn-green" onclick="exportOrdersCSV()">📥 خروجی CSV سفارش‌ها</button>
+        </div>
+        <div id="ordersContainer"><div class="loading">در حال بارگذاری...</div></div>
+    </div>
+
+    <div class="tab-content" id="tab-products">
+        <h3 class="catalog-section-title">➕ افزودن محصولات</h3>
+        <div id="catalogFlow">
+            <div id="catalogLevel1" class="catalog-home">
+                <button class="catalog-card" onclick="openCatalog('digital')"><span class="catalog-icon">📱</span><strong>کالای دیجیتال</strong><small>گوشی، لپ‌تاپ، هدفون و ساعت هوشمند</small></button>
+                <button class="catalog-card" onclick="openCatalog('internet')"><span class="catalog-icon">🌐</span><strong>خدمات اینترنتی</strong><small>طراحی سایت و هوش مصنوعی</small></button>
+                <button class="catalog-card" onclick="openFeaturedQuickForm()"><span class="catalog-icon">⭐</span><strong>محصولات ویژه</strong><small>نمایش مستقیم در صفحه اول سایت</small></button>
+            </div>
+            <div id="catalogLevel2" class="catalog-hidden">
+                <div class="catalog-nav"><button class="catalog-back" onclick="catalogBack(1)">← بازگشت</button><strong id="catalogLevel2Title" class="catalog-section-title"></strong></div>
+                <div id="catalogLevel2Cards" class="catalog-home"></div>
+            </div>
+            <div id="catalogLevel3" class="catalog-hidden">
+                <div class="catalog-nav"><button class="catalog-back" onclick="catalogBack(2)">← بازگشت</button><strong id="catalogLevel3Title" class="catalog-section-title"></strong></div>
+                <div id="catalogLevel3Cards" class="catalog-home"></div>
+            </div>
+        </div>
+        <div class="search-box">
+            <input type="text" id="productSearch" placeholder="جستجوی محصول (نام، دسته...)" oninput="renderProducts()">
+            <button class="btn btn-sm" onclick="loadProducts()">🔄 بروزرسانی</button>
+            <button class="btn btn-sm btn-green" onclick="exportProductsCSV()">📥 خروجی CSV محصولات</button>
+        </div>
+        <div id="productFormBox" style="display:none;background:var(--card-bg);border:1px solid var(--gold);border-radius:14px;padding:15px;margin-bottom:20px;">
+            <h3 id="productFormTitle" style="color:var(--gold);margin-top:0;text-align:center;">افزودن محصول جدید</h3>
+            <input type="hidden" id="p-id">
+            <div class="form-row">
+                <div><label>ایموجی (مثلاً 📱)</label><input type="text" id="p-emoji" placeholder="📱" maxlength="4"></div>
+                <div><label>لینک تصویر (اختیاری)</label><input type="text" id="p-image" placeholder="https://..."></div>
+                <div><label>قیمت (تومان) *</label><input type="number" id="p-price" placeholder="2000000"></div>
+            </div>
+            <div class="form-row">
+                <div><label>دسته‌بندی *</label>
+                    <select id="p-category">
+                        <option value="digital">دیجیتال</option>
+                        <option value="clothing">پوشاک</option>
+                        <option value="other">خدمات اینترنتی / سایر</option>
+                    </select>
+                </div>
+                <div><label>برچسب</label>
+                    <select id="p-badge">
+                        <option value="new">جدید</option>
+                        <option value="sale">فروش ویژه</option>
+                        <option value="soon">به زودی</option>
+                    </select>
+                </div>
+                <div><label>موجودی انبار</label><input type="number" id="p-stock" placeholder="0" value="0"></div>
+            </div>
+            <div class="form-row">
+                <div style="grid-column:1/-1;">
+                    <label class="check-inline">
+                        <input type="checkbox" id="p-featured">
+                        <span>⭐ نمایش در «محصولات ویژه» صفحه اول سایت</span>
+                    </label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div><label>نام (فارسی) *</label><input type="text" id="p-fa" placeholder="گوشی هوشمند"></div>
+                <div><label>نام (انگلیسی)</label><input type="text" id="p-en" placeholder="Smartphone" dir="ltr"></div>
+            </div>
+            <div class="form-row">
+                <div><label>نام (ترکی استانبولی)</label><input type="text" id="p-tr" placeholder="Akıllı Telefon" dir="ltr"></div>
+                <div><label>نام (آذربایجانی)</label><input type="text" id="p-az" placeholder="Ağıllı Telefon" dir="ltr"></div>
+            </div>
+            <div class="form-row">
+                <div><label>نام (روسی)</label><input type="text" id="p-ru" placeholder="Смартфон" dir="ltr"></div>
+                <div><label>نام (عربی)</label><input type="text" id="p-ar" placeholder="هاتف ذكي" dir="rtl"></div>
+            </div>
+            <div class="form-row">
+                <div style="grid-column:1/-1;"><label>توضیحات محصول (فارسی)</label><textarea id="p-desc" rows="3" placeholder="توضیحات کامل محصول..."></textarea></div>
+            </div>
+            <div style="text-align:center;margin-top:10px;">
+                <button class="btn btn-green btn-sm" onclick="saveProduct()">💾 ذخیره محصول</button>
+                <button class="btn btn-danger btn-sm" onclick="hideProductForm()" style="margin-right:8px;">❌ انصراف</button>
+            </div>
+            <div id="productMsg" style="margin-top:10px;"></div>
+        </div>
+        <div id="productsContainer"><div class="loading">در حال بارگذاری...</div></div>
+        <div class="pager" id="productsPager"></div>
+    </div>
+
+    <div class="tab-content" id="tab-settings">
+        <div class="password-box">
+            <h3>🔐 تغییر رمز پنل ادمین</h3>
+            <input type="password" id="oldPass" placeholder="رمز فعلی">
+            <input type="password" id="newPass" placeholder="رمز جدید">
+            <input type="password" id="newPassConfirm" placeholder="تکرار رمز جدید">
+            <button class="btn" onclick="changePassword()">ذخیره رمز جدید</button>
+            <div id="passMsg" style="margin-top:10px;"></div>
+            <p style="font-size:12px;opacity:.6;margin-top:15px;text-align:center;">رمز جدید توی حساب Supabase Auth ذخیره می‌شه.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://xskslkqquozphsggekfu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZSaZjqWH_YhF2Im4ynhk2A_KtdhOfXP';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let allOrders = [];
+let allProducts = [];
+let productPage = 1;
+const PRODUCTS_PER_PAGE = 8;
+
+function escapeHTML(value){
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+}
+function safeUrl(value){
+    try{
+        const u = new URL(String(value || ''), location.href);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? escapeHTML(u.href) : '';
+    }catch(e){ return ''; }
+}
+
+async function login(){
+    const email = document.getElementById('adminEmail').value.trim();
+    const pass = document.getElementById('adminPass').value;
+    const errEl = document.getElementById('loginError');
+    errEl.innerText = '';
+    if(!email || !pass){ errEl.innerText='❌ ایمیل و رمز را وارد کنید'; return; }
+    try {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+        if(error){ errEl.innerText = '❌ ' + error.message; return; }
+        sessionStorage.setItem('nexorat_admin', '1');
+        showPanel();
+    } catch(e){ errEl.innerText='❌ ' + e.message; }
+}
+async function logout(){
+    try { await supabaseClient.auth.signOut(); } catch(e) {}
+    sessionStorage.removeItem('nexorat_admin');
+    location.reload();
+}
+function showPanel(){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    loadOrders(); loadProducts();
+}
+function switchTab(tab){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    if(tab==='orders'){ document.querySelectorAll('.tab-btn')[0].classList.add('active'); document.getElementById('tab-orders').classList.add('active'); }
+    else if(tab==='products'){ document.querySelectorAll('.tab-btn')[1].classList.add('active'); document.getElementById('tab-products').classList.add('active'); }
+    else { document.querySelectorAll('.tab-btn')[2].classList.add('active'); document.getElementById('tab-settings').classList.add('active'); }
+}
+async function loadOrders(){
+    const container = document.getElementById('ordersContainer');
+    container.innerHTML = '<div class="loading">در حال بارگذاری...</div>';
+    const { data, error } = await supabaseClient.from('orders').select('*').order('created_at',{ascending:false});
+    if(error){ container.innerHTML='<div class="empty">❌ '+escapeHTML(error.message)+'</div>'; return; }
+    allOrders = data || [];
+    renderStats(); renderOrders();
+}
+function renderStats(){
+    const total = allOrders.length;
+    const pending = allOrders.filter(o=>!o.paid).length;
+    const paid = allOrders.filter(o=>o.paid).length;
+    const totalRevenue = allOrders.filter(o=>o.paid).reduce((s,o)=>s+(o.total||0)+(o.shipping_cost||0),0);
+    document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-lbl">کل سفارش‌ها</div></div>
+        <div class="stat-card"><div class="stat-num">${pending}</div><div class="stat-lbl">در انتظار</div></div>
+        <div class="stat-card"><div class="stat-num">${paid}</div><div class="stat-lbl">پرداخت‌شده</div></div>
+        <div class="stat-card"><div class="stat-num">${totalRevenue.toLocaleString('fa-IR')}</div><div class="stat-lbl">جمع فروش + ارسال (تومان)</div></div>
+    `;
+}
+function normalizeOrderText(value){
+    return String(value ?? '').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک');
+}
+function getOrderKind(order){
+    const itemTexts = (Array.isArray(order.items) ? order.items : []).flatMap(item => [
+        item.name, item.title, item.category, item.type, item.product_type, item.description
+    ]).filter(Boolean);
+    const explicit = [
+        order.order_type, order.product_type, order.category, order.group, order.kind,
+        ...((Array.isArray(order.items) ? order.items : []).flatMap(item => [
+            item.order_type, item.order_group, item.group, item.kind
+        ]))
+    ].filter(Boolean).map(normalizeOrderText).join(' ');
+    const text = normalizeOrderText([
+        explicit, order.description, order.notes, ...itemTexts
+    ].filter(Boolean).join(' '));
+
+    const serviceWords = ['خدمات اینترنتی','طراحی سایت','سایت فروشگاهی','سایت شرکتی','سایت شخصی',
+        'سایت آموزشی','هوش مصنوعی','chatgpt','chat gbt','چت جی پی تی','claude','کلود','deepseek','دیپ سیک'];
+    const digitalWords = ['کالای دیجیتال','گوشی','موبایل','لپ تاپ','لپ‌تاپ','هدفون','ایرپاد',
+        'airpod','iphone','samsung','گوشی هوشمند','ساعت هوشمند','smartwatch'];
+
+    if(serviceWords.some(word => text.includes(normalizeOrderText(word)))) return 'service';
+    if(digitalWords.some(word => text.includes(normalizeOrderText(word)))) return 'digital';
+    if(text.includes('internet') || text.includes('website') || text.includes('subscription')) return 'service';
+    if(text.includes('digital') || text.includes('laptop') || text.includes('headphone') || text.includes('phone')) return 'digital';
+    return 'unknown';
+}
+const trackingSteps = {
+    digital: ['درحال انتظار تایید','درحال ارسال','تحویل داده شد'],
+    service: ['تایید شده','درحال طراحی','تکمیل شده']
+};
+function canonicalOrderStatus(status, kind, paid){
+    const s = normalizeOrderText(status);
+    if(s.includes('لغو')) return 'لغو شده';
+    if(kind === 'service'){
+        if(s.includes('تکمیل') || s.includes('آماده') || s.includes('تحویل')) return trackingSteps.service[2];
+        if(s.includes('طراحی') || s.includes('بررسی')) return trackingSteps.service[1];
+        if(s.includes('تایید') || s.includes('پرداخت') || paid) return trackingSteps.service[0];
+        return trackingSteps.service[0];
+    }
+    if(s.includes('تحویل') || s.includes('delivered')) return trackingSteps.digital[2];
+    if(s.includes('ارسال') || s.includes('shipped')) return trackingSteps.digital[1];
+    return trackingSteps.digital[0];
+}
+function renderTracking(order, kind){
+    if(kind === 'unknown') return `<div class="tracking-caption">پیگیری سفارش</div><div class="tracking-flow"><div class="tracking-step current">نوع سفارش هنوز قابل تشخیص نیست</div></div>`;
+    const steps = trackingSteps[kind];
+    const current = canonicalOrderStatus(order.status, kind, order.paid);
+    const activeIndex = current === 'لغو شده' ? -1 : steps.indexOf(current);
+    return `<div class="tracking-caption">پیگیری ${kind === 'service' ? 'خدمات اینترنتی' : 'کالای دیجیتال'}</div>
+        <div class="tracking-flow">${steps.map((step,index)=>`<div class="tracking-step ${index < activeIndex ? 'done' : ''} ${index === activeIndex ? 'current' : ''}">${index < activeIndex ? '✓ ' : index === activeIndex ? '● ' : ''}${escapeHTML(step)}</div>`).join('')}</div>`;
+}
+function renderOrders(){
+    const container = document.getElementById('ordersContainer');
+    const q = (document.getElementById('searchInput').value||'').trim().toLowerCase();
+    let filtered = allOrders;
+    if(q){ filtered = allOrders.filter(o => (o.tracking_code||'').toLowerCase().includes(q) || (o.name||'').toLowerCase().includes(q) || (o.phone||'').toLowerCase().includes(q)); }
+    if(!filtered.length){ container.innerHTML='<div class="empty">📭 سفارشی یافت نشد</div>'; return; }
+    const statusClass = (s)=>{
+        if(s==='درحال انتظار تایید'||s==='درحال طراحی') return 'status-pending';
+        if(s==='تایید شده') return 'status-paid';
+        if(s==='درحال ارسال') return 'status-shipped';
+        if(s==='تحویل داده شد'||s==='تکمیل شده') return 'status-delivered';
+        if(s==='لغو شده') return 'status-canceled';
+        return 'status-pending';
+    };
+    const shipLabels={ post:'پست پیشتاز', tipax:'تیپاکس', peyk:'پیک موتوری تهران' };
+    container.innerHTML = filtered.map(o=>{
+        const kind = getOrderKind(o);
+        const currentStatus = kind === 'unknown' ? (o.status || 'در انتظار تشخیص نوع سفارش') : canonicalOrderStatus(o.status, kind, o.paid);
+        const itemsHtml = (o.items||[]).map(i=>`<div class="order-row">• ${escapeHTML(i.name || i.title || 'محصول')} × ${Number(i.qty || 1)} — ${(Number(i.priceIRT||i.price_irt||i.price||0)*Number(i.qty||1)).toLocaleString('fa-IR')} تومان</div>`).join('');
+        const payLabel = o.pay_method==='iran_online'?'زرین‌پال':o.pay_method==='iran_card'?'کارت به کارت':'بین‌المللی';
+        const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('fa-IR') : '-';
+        const phoneClean = (o.phone||'').replace(/^0/,'98').replace(/[^0-9]/g,'');
+        const waLink = `https://wa.me/${phoneClean}?text=${encodeURIComponent('سلام ' + (o.name||'') + ' عزیز، درباره سفارش ' + o.tracking_code + ' با شما تماس گرفتم.')}`;
+        const shipCost = Number(o.shipping_cost||0);
+        const shipName = shipLabels[o.shipping_method]||o.shipping_method||'-';
+        const finalTotal = Number(o.total||0)+shipCost;
+        const codeJs = JSON.stringify(String(o.tracking_code || ''));
+        const actionButtons = kind === 'service' ? `
+            <button class="btn-green" onclick='setStatus(${codeJs},"تایید شده")'>✅ تایید شده</button>
+            <button class="btn-orange" onclick='setStatus(${codeJs},"درحال طراحی")'>🎨 درحال طراحی</button>
+            <button class="btn-blue" onclick='setStatus(${codeJs},"تکمیل شده")'>🏁 تکمیل شده</button>` :
+            kind === 'digital' ? `
+            <button class="btn-orange" onclick='setStatus(${codeJs},"درحال انتظار تایید")'>⏳ درحال انتظار تایید</button>
+            <button class="btn-blue" onclick='setStatus(${codeJs},"درحال ارسال")'>📦 درحال ارسال</button>
+            <button class="btn-green" onclick='setStatus(${codeJs},"تحویل داده شد")'>🎯 تحویل داده شد</button>` :
+            `<span class="order-row">برای تشخیص خودکار، نام یا دسته محصول باید در اقلام سفارش موجود باشد.</span>`;
+        return `<div class="order-item">
+            <div class="order-top"><span class="order-code">${escapeHTML(o.tracking_code || '-')}</span><span class="order-status ${statusClass(currentStatus)}">${escapeHTML(currentStatus)}</span></div>
+            <div class="order-row"><strong>🧩 نوع سفارش:</strong> ${kind==='digital'?'کالای دیجیتال':kind==='service'?'خدمات اینترنتی':'نامشخص'}</div>
+            ${renderTracking(o,kind)}
+            <div class="order-row"><strong>👤 نام:</strong> ${escapeHTML(o.name||'-')}</div>
+            <div class="order-row"><strong>📞 تلفن:</strong> ${escapeHTML(o.phone||'-')}</div>
+            <div class="order-row"><strong>📍 آدرس:</strong> ${escapeHTML(o.address||'-')}</div>
+            <div class="order-row"><strong>💳 پرداخت:</strong> ${payLabel} ${o.paid?'✅':'❌'}</div>
+            <div class="order-row"><strong>💰 جمع اقلام:</strong> <span style="color:var(--gold);font-weight:bold;">${Number(o.total||0).toLocaleString('fa-IR')} تومان</span></div>
+            <div class="order-row"><strong>🚚 هزینه ارسال:</strong> ${shipCost.toLocaleString('fa-IR')} تومان (${escapeHTML(shipName)})</div>
+            <div class="order-row"><strong>💰 جمع نهایی:</strong> <span style="color:var(--gold);font-weight:bold;">${finalTotal.toLocaleString('fa-IR')} تومان</span></div>
+            <div class="order-row"><strong>🕒 تاریخ:</strong> ${escapeHTML(dateStr)}</div>
+            <div class="order-row" style="margin-top:6px;"><strong>🧾 اقلام:</strong></div>
+            ${itemsHtml}
+            <div class="order-actions">
+                <a class="btn-green" href="${safeUrl(waLink)}" target="_blank" style="color:#000;">💬 واتساپ</a>
+                ${actionButtons}
+                <button class="btn-danger" onclick='setStatus(${codeJs},"لغو شده")'>❌ لغو</button>
+                <button class="btn-orange" onclick='deleteOrder(${codeJs})'>🗑 حذف</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+async function setStatus(trackingCode, newStatus){
+    const isPaid = ['تایید شده','درحال طراحی','تکمیل شده','درحال ارسال','تحویل داده شد'].includes(newStatus);
+    const { error } = await supabaseClient.from('orders').update({ status:newStatus, paid:isPaid }).eq('tracking_code', trackingCode);
+    if(error){ alert('❌ '+error.message); return; }
+    await loadOrders(); alert('✅ وضعیت تغییر کرد');
+}
+async function deleteOrder(trackingCode){
+    if(!confirm('حذف سفارش '+trackingCode+'؟')) return;
+    const { error } = await supabaseClient.from('orders').delete().eq('tracking_code', trackingCode);
+    if(error){ alert('❌ '+error.message); return; }
+    await loadOrders(); alert('🗑 حذف شد');
+}
+function csvCell(val){
+    const s = String(val ?? '').replace(/"/g, '""');
+    return `"${s}"`;
+}
+function downloadCSV(rows, filename){
+    const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportOrdersCSV(){
+    const rows = [['کد پیگیری','نام','تلفن','وضعیت','پرداخت','جمع اقلام','ارسال','تاریخ']];
+    allOrders.forEach(o => rows.push([
+        o.tracking_code, o.name, o.phone, o.status, o.paid ? 'بله' : 'خیر',
+        o.total || 0, o.shipping_cost || 0, o.created_at || ''
+    ]));
+    downloadCSV(rows, 'nexorat-orders.csv');
+}
+function exportProductsCSV(){
+    const rows = [['شناسه','نام فارسی','نام انگلیسی','دسته','قیمت (تومان)','موجودی','برچسب']];
+    allProducts.forEach(p => rows.push([
+        p.id, p.fa || '', p.en || '', p.category || '', p.price_irt || 0, p.stock ?? 0, p.badge_type || ''
+    ]));
+    downloadCSV(rows, 'nexorat-products.csv');
+}
+async function loadProducts(){
+    const container = document.getElementById('productsContainer');
+    container.innerHTML='<div class="loading">در حال بارگذاری محصولات...</div>';
+    const { data, error } = await supabaseClient.from('products').select('*').order('id',{ascending:true});
+    if(error){ container.innerHTML='<div class="empty">❌ '+escapeHTML(error.message)+'</div>'; return; }
+    allProducts = data || []; productPage=1; renderProducts();
+}
+function renderProducts(){
+    const container = document.getElementById('productsContainer');
+    const pager = document.getElementById('productsPager');
+    const q = (document.getElementById('productSearch').value || '').trim().toLowerCase();
+
+    const filtered = allProducts.filter(p => {
+        const hay = [p.fa, p.en, p.tr, p.az, p.ru, p.ar, p.category, p.description_fa]
+            .filter(Boolean).join(' ').toLowerCase();
+        return !q || hay.includes(q);
+    });
+
+    if(!filtered.length){
+        container.innerHTML = '<div class="empty">📭 محصولی یافت نشد</div>';
+        if(pager) pager.innerHTML = '';
+        return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PRODUCTS_PER_PAGE));
+    if(productPage > totalPages) productPage = totalPages;
+    const start = (productPage - 1) * PRODUCTS_PER_PAGE;
+    const pageItems = filtered.slice(start, start + PRODUCTS_PER_PAGE);
+
+    container.innerHTML = pageItems.map(p => {
+        const imgUrl = safeUrl(p.image_url);
+        const media = imgUrl
+            ? `<img class="product-img" src="${imgUrl}" alt="${escapeHTML(p.fa || '')}" onerror="this.style.display='none'">`
+            : `<span class="product-emoji-big">${escapeHTML(p.emoji || '📦')}</span>`;
+        const priceText = Number(p.price_irt || 0).toLocaleString('fa-IR');
+        const idJs = JSON.stringify(p.id);
+        const isFeatured = /ویژه:\s*بله/i.test(String(p.description_fa || ''));
+        return `<div class="product-item">
+            <div class="product-top">
+                ${media}
+                <div>
+                    <div class="product-name-admin">${escapeHTML(p.fa || p.en || 'بدون نام')} ${isFeatured ? '⭐' : ''}</div>
+                    <div class="product-price-admin">${priceText} تومان • موجودی: ${Number(p.stock ?? 0)} • دسته: ${escapeHTML(p.category || '-')}</div>
+                </div>
+            </div>
+            <div class="order-actions">
+                <button class="btn-blue" onclick='editProduct(${idJs})'>✏️ ویرایش</button>
+                <button class="btn-danger" onclick='deleteProduct(${idJs})'>🗑 حذف</button>
+            </div>
+        </div>`;
+    }).join('');
+
+    if(pager){
+        pager.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1)
+            .map(n => `<button class="${n === productPage ? 'active' : ''}" onclick="gotoProductPage(${n})">${n}</button>`)
+            .join('');
+    }
+}
+function gotoProductPage(p){ productPage=p; renderProducts(); }
+let selectedCatalog = { group:'digital', type:'phone', label:'گوشی', featured:false };
+const catalogData = {
+  digital:{title:'کالای دیجیتال',items:[['phone','📱','گوشی'],['laptop','💻','لپ‌تاپ'],['headphone','🎧','هدفون'],['watch','⌚','ساعت هوشمند']]},
+  internet:{title:'خدمات اینترنتی',items:[['website','🖥️','طراحی سایت'],['ai','🤖','هوش مصنوعی']]},
+  website:{title:'طراحی سایت',items:[['shop-site','🛍️','سایت فروشگاهی'],['company-site','🏢','سایت شرکتی'],['personal-site','👤','سایت شخصی'],['education-site','🎓','سایت آموزشی']]},
+  ai:{title:'هوش مصنوعی',items:[['chatgpt','💬','ChatGPT'],['claude','🧠','Claude'],['deepseek','🔎','DeepSeek']]}
+};
+function cardMarkup(item, group){ return `<button class="catalog-card" onclick="selectCatalogItem('${group}','${item[0]}','${item[2]}')"><span class="catalog-icon">${item[1]}</span><strong>${item[2]}</strong><small>رفتن به صفحه افزودن</small></button>`; }
+function openCatalog(group){
+  document.getElementById('catalogLevel1').classList.add('catalog-hidden');
+  document.getElementById('catalogLevel2').classList.remove('catalog-hidden');
+  document.getElementById('catalogLevel2Title').textContent=catalogData[group].title;
+  document.getElementById('catalogLevel2Cards').innerHTML=catalogData[group].items.map(x=>cardMarkup(x,group)).join('');
+  document.getElementById('catalogLevel3').classList.add('catalog-hidden');
+  selectedCatalog.group=group;
+}
+function openFeaturedQuickForm(){
+  selectedCatalog={ group:'featured', type:'featured', label:'محصول ویژه', featured:true };
+  clearProductForm();
+  document.getElementById('p-id').value='';
+  document.getElementById('p-featured').checked=true;
+  document.getElementById('p-badge').value='sale';
+  document.getElementById('productFormTitle').innerText='افزودن محصول ویژه (صفحه اول)';
+  document.getElementById('productFormBox').style.display='block';
+  document.getElementById('productMsg').innerHTML='';
+  document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'});
+}
+function selectCatalogItem(group,type,label){
+  const rootGroup=(group==='website'||group==='ai')?'internet':group;
+  if(type==='website'||type==='ai'){
+    document.getElementById('catalogLevel2').classList.add('catalog-hidden');
+    document.getElementById('catalogLevel3').classList.remove('catalog-hidden');
+    document.getElementById('catalogLevel3Title').textContent=catalogData[type].title;
+    document.getElementById('catalogLevel3Cards').innerHTML=catalogData[type].items.map(x=>cardMarkup(x,type)).join('');
+    selectedCatalog={group:rootGroup,type,label,featured:false}; return;
+  }
+  selectedCatalog={group:rootGroup,type,label,featured:false}; showCatalogProductForm();
+}
+function catalogBack(level){
+  document.getElementById('productFormBox').style.display='none';
+  if(level===1){document.getElementById('catalogLevel2').classList.add('catalog-hidden');document.getElementById('catalogLevel3').classList.add('catalog-hidden');document.getElementById('catalogLevel1').classList.remove('catalog-hidden');}
+  else {document.getElementById('catalogLevel3').classList.add('catalog-hidden');document.getElementById('catalogLevel2').classList.remove('catalog-hidden');}
+}
+function showCatalogProductForm(){
+  clearProductForm(); document.getElementById('p-id').value='';
+  const service=selectedCatalog.group==='internet';
+  document.getElementById('productFormTitle').innerText=(selectedCatalog.type==='chatgpt'||selectedCatalog.type==='claude'||selectedCatalog.type==='deepseek'?'افزودن اشتراک ':'افزودن ')+(selectedCatalog.label);
+  document.getElementById('p-category').value=service?'other':'digital';
+  document.getElementById('p-emoji').value=({phone:'📱',laptop:'💻',headphone:'🎧',watch:'⌚', 'shop-site':'🛍️','company-site':'🏢','personal-site':'👤','education-site':'🎓',chatgpt:'💬',claude:'🧠',deepseek:'🔎'})[selectedCatalog.type]||'📦';
+  document.getElementById('p-fa').placeholder=selectedCatalog.label+'؛ نام یا عنوان';
+  document.getElementById('p-desc').placeholder=service?'جزئیات خدمات، امکانات، مدت اشتراک یا ویژگی‌های سایت...':'مشخصات و توضیحات کالا...';
+  document.getElementById('productFormBox').style.display='block'; document.getElementById('productMsg').innerHTML='';
+  document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'});
+}
+function showAddProductForm(){ document.getElementById('catalogLevel1').classList.remove('catalog-hidden'); document.getElementById('catalogLevel2').classList.add('catalog-hidden'); document.getElementById('catalogLevel3').classList.add('catalog-hidden'); document.getElementById('productFormBox').style.display='none'; }
+
+function hideProductForm(){ document.getElementById('productFormBox').style.display='none'; document.getElementById('productMsg').innerHTML=''; }
+function editProduct(id){
+    const p = allProducts.find(item => String(item.id) === String(id));
+    if(!p) return;
+    clearProductForm();
+    const rawDesc = String(p.description_fa || '');
+    const isFeatured = /ویژه:\s*بله/i.test(rawDesc);
+    const cleanDesc = rawDesc.replace(/^\[گروه:[^\]]+\]\s*\n?/i, '').trim();
+    document.getElementById('p-id').value = p.id;
+    document.getElementById('p-emoji').value = p.emoji || '';
+    document.getElementById('p-image').value = p.image_url || '';
+    document.getElementById('p-price').value = p.price_irt ?? '';
+    document.getElementById('p-category').value = p.category || 'digital';
+    document.getElementById('p-badge').value = p.badge_type || 'new';
+    document.getElementById('p-stock').value = p.stock ?? 0;
+    document.getElementById('p-featured').checked = isFeatured;
+    document.getElementById('p-fa').value = p.fa || '';
+    document.getElementById('p-en').value = p.en || '';
+    document.getElementById('p-tr').value = p.tr || '';
+    document.getElementById('p-az').value = p.az || '';
+    document.getElementById('p-ru').value = p.ru || '';
+    document.getElementById('p-ar').value = p.ar || '';
+    document.getElementById('p-desc').value = cleanDesc;
+    document.getElementById('productFormTitle').innerText = 'ویرایش محصول';
+    document.getElementById('productFormBox').style.display = 'block';
+    document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'});
+}
+async function saveProduct(){
+    const id = document.getElementById('p-id').value;
+    const emoji = document.getElementById('p-emoji').value.trim();
+    const image = document.getElementById('p-image').value.trim();
+    const price = parseInt(document.getElementById('p-price').value);
+    const category = document.getElementById('p-category').value;
+    const badge = document.getElementById('p-badge').value;
+    const stock = parseInt(document.getElementById('p-stock').value)||0;
+    const featured = document.getElementById('p-featured').checked;
+    const fa = document.getElementById('p-fa').value.trim();
+    const en = document.getElementById('p-en').value.trim();
+    const tr = document.getElementById('p-tr').value.trim();
+    const az = document.getElementById('p-az').value.trim();
+    const ru = document.getElementById('p-ru').value.trim();
+    const ar = document.getElementById('p-ar').value.trim();
+    const desc = document.getElementById('p-desc').value.trim();
+    if(!price || !fa){ document.getElementById('productMsg').innerHTML='<div class="msg-box msg-error">❌ قیمت و نام فارسی الزامی است</div>'; return; }
+    const groupLabel = selectedCatalog.group==='internet' ? 'خدمات اینترنتی' : (selectedCatalog.group==='featured' ? 'محصولات ویژه' : 'کالای دیجیتال');
+    const typeLine = `[گروه: ${groupLabel} | نوع: ${selectedCatalog.label} | ویژه: ${featured ? 'بله' : 'خیر'}]`;
+    const payload={ emoji,image_url:image,price_irt:price,category,badge_type:badge,stock,fa,en,tr,az,ru,ar,description_fa:(typeLine+(desc?'\n'+desc:'')) };
+    try{
+        let result;
+        if(id) result = await supabaseClient.from('products').update(payload).eq('id', id);
+        else result = await supabaseClient.from('products').insert(payload);
+        if(result.error) throw result.error;
+        document.getElementById('productMsg').innerHTML='<div class="msg-box msg-success">✅ محصول ذخیره شد!</div>';
+        setTimeout(()=>{ hideProductForm(); loadProducts(); },800);
+    }catch(e){ document.getElementById('productMsg').innerHTML='<div class="msg-box msg-error">❌ خطا: '+escapeHTML(e.message)+'</div>'; }
+}
+function clearProductForm(){ ['p-id','p-emoji','p-image','p-price','p-fa','p-en','p-tr','p-az','p-ru','p-ar','p-desc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('p-stock').value=0; document.getElementById('p-category').value='digital'; document.getElementById('p-badge').value='new'; document.getElementById('p-featured').checked=false; }
+async function deleteProduct(id){
+    if(!confirm('حذف این محصول؟')) return;
+    const { error } = await supabaseClient.from('products').delete().eq('id', id);
+    if(error){ alert('❌ '+error.message); return; }
+    loadProducts(); alert('🗑 حذف شد');
+}
+async function changePassword(){
+    const msg = document.getElementById('passMsg');
+    const newPass = document.getElementById('newPass').value;
+    const confirmPass = document.getElementById('newPassConfirm').value;
+    if(!newPass || newPass.length < 6){ msg.innerHTML='<div class="msg-box msg-error">❌ رمز جدید باید حداقل ۶ کاراکتر باشد</div>'; return; }
+    if(newPass !== confirmPass){ msg.innerHTML='<div class="msg-box msg-error">❌ تکرار رمز جدید یکسان نیست</div>'; return; }
+    const { error } = await supabaseClient.auth.updateUser({ password: newPass });
+    if(error){ msg.innerHTML='<div class="msg-box msg-error">❌ '+escapeHTML(error.message)+'</div>'; return; }
+    msg.innerHTML='<div class="msg-box msg-success">✅ رمز عبور با موفقیت تغییر کرد</div>';
+    ['oldPass','newPass','newPassConfirm'].forEach(id => document.getElementById(id).value = '');
+}
+async function checkAuth(){
+    try { const { data } = await supabaseClient.auth.getSession(); if(data && data.session){ sessionStorage.setItem('nexorat_admin','1'); showPanel(); } } catch(e){}
+}
+checkAuth();
+</script>
+</body>
+</html>
